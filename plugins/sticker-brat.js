@@ -9,21 +9,21 @@ moment.locale('es')
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   const fecha = moment.tz('America/Lima').format('DD/MM/YYYY hh:mm:ss a')
   const react = async (t) => { try { await conn.sendMessage(m.chat, { react: { text: t, key: m.key } }) } catch {} }
-  const head = `꒰🍫꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ꒰💗꒱\n\n꒰꒱ ${fecha}\n`
-  const foot = `\n\n─── ꒰💗꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ───\n꒰🍪꒱ Número: +52 862 102 9907`
+  const head = `꒰💜꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ꒰👑꒱\n\n꒰꒱ ${fecha}\n`
+  const foot = `\n\n─── ꒰👑꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ───\n꒰💜꒱ Número: +51 916 441 521`
 
   let q = m.quoted ? m.quoted : m
   let txt = text || q.text || q.caption || ''
   if (!txt) {
-    await react('🍫')
-    return m.reply(head + `\n─── ꒰🍨꒱ USO ───\n\n꒰🍫꒱ Usa: *${usedPrefix}${command} Tu texto*` + foot, m)
+    await react('💜')
+    return m.reply(head + `\n─── ꒰💜꒱ USO ───\n\n꒰👑꒱ Usa: *${usedPrefix}${command} Tu texto*` + foot, m)
   }
 
   let tmpInput = ''
   let tmpOutput = ''
   try {
-    await react('🍫')
-    await m.reply(head + `\n─── ꒰🍨꒱ GENERANDO ───\n\n꒰🍫꒱ Generando tu sticker Brat...\n꒰🍨꒱ Espera un momento` + foot, m)
+    await react('💜')
+    await m.reply(head + `\n─── ꒰💜꒱ GENERANDO ───\n\n꒰👑꒱ Generando tu sticker Brat...\n꒰💜꒱ Espera un momento` + foot, m)
     txt = txt.slice(0, 60)
     let apiUrl = `https://api.stellarwa.xyz/tools/brat?text=${encodeURIComponent(txt)}&key=proyectsV2`
     let res = await fetch(apiUrl)
@@ -43,12 +43,12 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     let stickerBuffer = fs.readFileSync(tmpOutput)
     await conn.sendMessage(m.chat, { sticker: stickerBuffer }, { quoted: m })
     try { fs.unlinkSync(tmpInput); fs.unlinkSync(tmpOutput) } catch {}
-    await react('🍫')
+    await react('💜')
   } catch (e) {
     try { if (tmpInput && fs.existsSync(tmpInput)) fs.unlinkSync(tmpInput) } catch {}
     try { if (tmpOutput && fs.existsSync(tmpOutput)) fs.unlinkSync(tmpOutput) } catch {}
-    await react('🍫')
-    await m.reply(head + `\n─── ꒰🍨꒱ ERROR ───\n\n꒰🍪꒱ Error al generar sticker: ${e.message}` + foot, m)
+    await react('💜')
+    await m.reply(head + `\n─── ꒰💜꒱ ERROR ───\n\n꒰👑꒱ Error al generar sticker: ${e.message}` + foot, m)
   }
 }
 
