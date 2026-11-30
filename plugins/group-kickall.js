@@ -4,8 +4,8 @@ moment.locale('es')
 let handler = async (m, { conn }) => {
     const fecha = moment.tz('America/Lima').format('DD/MM/YYYY hh:mm:ss a')
 
-    // TUS 2 NÚMEROS PROTEGIDOS - MEXICO
-    const owners = ['528621029907', '5218621029907']
+    // TUS 2 NÚMEROS PROTEGIDOS - PERÚ
+    const owners = ['51916441521', '916441521']
     const ownerJids = owners.map(n => n + '@s.whatsapp.net')
 
     const react = async (text) => {
@@ -16,26 +16,26 @@ let handler = async (m, { conn }) => {
     const senderNum = m.sender.replace(/[^0-9]/g, '')
     const isOwner = owners.some(n => senderNum.includes(n) || senderNum.endsWith(n.slice(2)))
     if (!isOwner) {
-        await react('🍫')
+        await react('💜')
         return conn.sendMessage(m.chat, { 
-            text: `꒰🍫꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ꒰💗꒱
+            text: `꒰💜꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ꒰👑꒱
 
-─── ꒰🍨꒱ SISTEMA ACCESO DENEGADO ───
+─── ꒰👑꒱ SISTEMA ACCESO DENEGADO ───
 ꒰꒱ ${fecha}
 
-꒰🍫꒱ Solo mi dueño puede usar esto
+꒰💜꒱ Solo mi dueño puede usar esto
 ꒰꒱
-꒰🍨꒱ Comando: *.kickall*
-꒰🍪꒱ Solo: +52 862 102 9907 / +521 862 102 9907
+꒰👑꒱ Comando: *.kickall*
+꒰💜꒱ Solo: +51 916 441 521
 
-─── ꒰💗꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ───
-꒰🍫꒱ Número: +52 862 102 9907`, mentions: [m.sender] }, { quoted: m })
+─── ꒰👑꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ───
+꒰💜꒱ Número: +51 916 441 521`, mentions: [m.sender] }, { quoted: m })
     }
 
-    if (!m.isGroup) return m.reply('꒰🍫꒱ Solo en grupos')
+    if (!m.isGroup) return m.reply('꒰💜꒱ Solo en grupos')
 
     try {
-        await react('🍫')
+        await react('💜')
         let groupMetadata = await conn.groupMetadata(m.chat)
         let botId = conn.user.jid
         let botLid = conn.user.lid || ''
@@ -66,8 +66,8 @@ let handler = async (m, { conn }) => {
             })
 
         if (!toKick.length) {
-            await react('🍫')
-            return m.reply('꒰🍫꒱ No hay nadie para sacar, solo estamos tú y yo ꒰💗꒱')
+            await react('💜')
+            return m.reply('꒰💜꒱ No hay nadie para sacar, solo estamos tú y yo ꒰👑꒱')
         }
 
         let sacados = 0
@@ -82,28 +82,28 @@ let handler = async (m, { conn }) => {
             }
         }
 
-        await react('🍫')
+        await react('💜')
         await conn.sendMessage(m.chat, { 
-            text: `꒰🍫꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ꒰💗꒱
+            text: `꒰💜꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ꒰👑꒱
 
-─── ꒰🍨꒱ GRUPO COMPLETADO KICKALL ───
+─── ꒰👑꒱ GRUPO COMPLETADO KICKALL ───
 ꒰꒱ ${fecha}
 
-꒰🍫꒱ Listo, solo quedamos nosotros
-꒰🍨꒱ Sacando a todos, incluido el creador, menos a ti y a Cupid
+꒰💜꒱ Listo, solo quedamos nosotros
+꒰👑꒱ Sacando a todos, incluido el creador, menos a ti y a Egoísta
 
-꒰🍪꒱ Eliminados: *${sacados}*
-꒰💗꒱ Fallidos: *${fallidos.length}*
+꒰💜꒱ Eliminados: *${sacados}*
+꒰👑꒱ Fallidos: *${fallidos.length}*
 ꒰꒱ Quedan: *Tú y yo (bot)*
-꒰🍫꒱ Total a sacar: *${toKick.length}*
-꒰🍨꒱ Creador: *SÍ se elimina si no eres tú*
+꒰💜꒱ Total a sacar: *${toKick.length}*
+꒰👑꒱ Creador: *SÍ se elimina si no eres tú*
 
-─── ꒰💗꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ───
-꒰🍪꒱ Número: +52 862 102 9907` 
+─── ꒰👑꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ───
+꒰💜꒱ Número: +51 916 441 521` 
         })
 
     } catch (e) {
-        return m.reply(`꒰🍫꒱ ${e.message}\n꒰🍨꒱ El bot debe ser admin`)
+        return m.reply(`꒰💜꒱ ${e.message}\n꒰👑꒱ El bot debe ser admin`)
     }
 }
 
