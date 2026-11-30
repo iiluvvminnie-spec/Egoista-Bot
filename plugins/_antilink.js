@@ -2,45 +2,45 @@ const linkRegex = /chat\.whatsapp\.com\/(?:invite\/)?([0-9A-Za-z]{20,24})/i
 const channelLinkRegex = /whatsapp\.com\/channel\/([0-9A-Za-z]{20,30})/i
 
 const handler = async (m, { conn, args, isAdmin, isOwner }) => {
-    if (!isAdmin && !isOwner) throw "🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗\n\n🍨 Solo los admins pueden usar este comando"
+    if (!isAdmin && !isOwner) throw "💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑\n\n👑 Solo los admins pueden usar este comando"
 
     let chat = global.db.data.chats[m.chat]
     if (!chat) global.db.data.chats[m.chat] = {}
 
     if (/on/i.test(args[0])) {
         chat.antiLink = true
-        await conn.reply(m.chat, `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+        await conn.reply(m.chat, `💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑
 
-─── 🍪 ANTILINK ON ───
+─── 👑 ANTILINK ON ───
 
-🍫 Anti-Link: Activado
-🍨 Los enlaces serán eliminados
+💜 Anti-Link: Activado
+👑 Los enlaces serán eliminados
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`, m)
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`, m)
     } else if (/off/i.test(args[0])) {
         chat.antiLink = false
-        await conn.reply(m.chat, `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+        await conn.reply(m.chat, `💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑
 
-─── 🍪 ANTILINK OFF ───
+─── 👑 ANTILINK OFF ───
 
-🍫 Anti-Link: Desactivado
-🍨 Los enlaces están permitidos
+💜 Anti-Link: Desactivado
+👑 Los enlaces están permitidos
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`, m)
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`, m)
     } else {
-        await conn.reply(m.chat, `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+        await conn.reply(m.chat, `💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑
 
-─── 🍪 ANTILINK ───
+─── 👑 ANTILINK ───
 
-🍫 Uso: .antilink on / off
-🍨 Ejemplo:
-🍪 .antilink on
-💗 .antilink off
+💜 Uso: .antilink on / off
+👑 Ejemplo:
+💜 .antilink on
+👑 .antilink off
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`, m)
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`, m)
     }
 }
 
@@ -70,16 +70,16 @@ handler.before = async function (m, { conn, isAdmin, isBotAdmin }) {
         await conn.sendMessage(m.chat, { delete: m.key })
         await conn.reply(
             m.chat,
-            `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+            `💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑
 
-─── 🍪 ENLACE PROHIBIDO ───
+─── 👑 ENLACE PROHIBIDO ───
 
-🍫 @${m.sender.split('@')[0]} intentó enviar un enlace
-🍨 Acción: Eliminado del grupo
-🍪 No se permiten enlaces aquí
+💜 @${m.sender.split('@')[0]} intentó enviar un enlace
+👑 Acción: Eliminado del grupo
+💜 No se permiten enlaces aquí
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`,
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`,
             m,
             { mentions: [m.sender] }
         )
