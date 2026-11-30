@@ -6,35 +6,35 @@ let handler = async (m, { conn, args, isOwner }) => {
 
   if (/on/i.test(args[0])) {
     bot.antiSpam = true
-    await conn.reply(m.chat, `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+    await conn.reply(m.chat, `💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑
 
-─── 🍪 ANTISPAM ON ───
+─── 👑 ANTISPAM ON ───
 
-🍫 Anti-Spam: Activado
-🍨 Solo filtra Stickers y Emojis
+💜 Anti-Spam: Activado
+👑 Solo filtra Stickers y Emojis
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`, m)
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`, m)
   } else if (/off/i.test(args[0])) {
     bot.antiSpam = false
-    await conn.reply(m.chat, `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+    await conn.reply(m.chat, `💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑
 
-─── 🍪 ANTISPAM OFF ───
+─── 👑 ANTISPAM OFF ───
 
-🍫 Anti-Spam: Desactivado
-🍨 Stickers y emojis permitidos
+💜 Anti-Spam: Desactivado
+👑 Stickers y emojis permitidos
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`, m)
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`, m)
   } else {
-    await conn.reply(m.chat, `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+    await conn.reply(m.chat, `💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑
 
-─── 🍪 ANTISPAM ───
+─── 👑 ANTISPAM ───
 
-🍫 Uso: .antispam on / off
+💜 Uso: .antispam on / off
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`, m)
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`, m)
   }
 }
 
@@ -72,7 +72,7 @@ handler.before = async function (m, { conn, isAdmin, isBotAdmin, isOwner, isROwn
 
   if (isOwner || isROwner) {
     if (count === warnLimit) {
-      await conn.reply(m.chat, `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗\n\n🍨 Hey creadora, tranquila... No satures con tanto sticker/emoji`, m)
+      await conn.reply(m.chat, `💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑\n\n👑 Hey creadora, tranquila... No satures con tanto sticker/emoji`, m)
     }
     return 
   }
@@ -80,10 +80,10 @@ handler.before = async function (m, { conn, isAdmin, isBotAdmin, isOwner, isROwn
   if (m.isGroup && (isAdmin || isPrems || !isBotAdmin)) return  
 
   if (count === warnLimit) {
-    await conn.reply(m.chat, `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗\n\n─── 🍪 SPAM ───\n\n🍫 @${sender.split('@')[0]}, corta el spam de stickers/emojis\n🍨 (${count}/${kickLimit})\n\n─── 💗 CONTACTO ───\nNúmero: +52 862 102 9907`, m, { mentions: [sender] })
+    await conn.reply(m.chat, `💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑\n\n─── 👑 SPAM ───\n\n💜 @${sender.split('@')[0]}, corta el spam de stickers/emojis\n👑 (${count}/${kickLimit})\n\n─── 👑 CONTACTO ───\nNúmero: +51 916 441 521`, m, { mentions: [sender] })
   } 
   else if (count >= kickLimit) {
-    await conn.reply(m.chat, `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗\n\n─── 🍪 SPAM ───\n\n🍫 @${sender.split('@')[0]} fue eliminada por flood de stickers/emojis\n\n─── 💗 CONTACTO ───\nNúmero: +52 862 102 9907`, m, { mentions: [sender] })
+    await conn.reply(m.chat, `💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑\n\n─── 👑 SPAM ───\n\n💜 @${sender.split('@')[0]} fue eliminada por flood de stickers/emojis\n\n─── 👑 CONTACTO ───\nNúmero: +51 916 441 521`, m, { mentions: [sender] })
     if (m.isGroup) {
       await conn.groupParticipantsUpdate(m.chat, [sender], 'remove')
     }
