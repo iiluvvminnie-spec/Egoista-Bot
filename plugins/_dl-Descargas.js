@@ -4,7 +4,7 @@ import yts from 'yt-search'
 import moment from 'moment-timezone'
 moment.locale('es')
 
-const KEY1 = 'proyectsV2'
+const KEY1 = 'NekoWare@Stellar'
 const BASE1 = 'https://api.stellarwa.xyz'
 const KEY2 = 'Putostodos'
 const BASE2 = 'https://api.evogb.org'
