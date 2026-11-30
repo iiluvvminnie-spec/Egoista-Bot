@@ -18,17 +18,17 @@ export async function before(m, { conn }) {
 
         for (let user of update.participants) {
           if (update.action === 'promote') {
-            let txt = `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+            let txt = `💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑
 
-─── 🍪 ADMIN ───
+─── 👑 ADMIN ───
 Fecha: ${fecha}
 
-🍫 Por: @${author.split('@')[0]}
-🍨 Nuevo admin: @${user.split('@')[0]}
-🍪 Cupid: Que cuide el grupo
+💜 Por: @${author.split('@')[0]}
+👑 Nuevo admin: @${user.split('@')[0]}
+💜 Egoísta: Que cuide el grupo
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`
             await conn.sendMessage(update.id, {
               image: catalogoImg,
               caption: txt,
@@ -37,17 +37,17 @@ Número: +52 862 102 9907`
           }
 
           if (update.action === 'demote') {
-            let txt = `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+            let txt = `💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑
 
-─── 🍪 ADMIN ───
+─── 👑 ADMIN ───
 Fecha: ${fecha}
 
-🍫 Por: @${author.split('@')[0]}
-🍨 Ex-admin: @${user.split('@')[0]}
-🍪 Se quedó sin acceso
+💜 Por: @${author.split('@')[0]}
+👑 Ex-admin: @${user.split('@')[0]}
+💜 Se quedó sin acceso
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`
             await conn.sendMessage(update.id, {
               image: catalogoImg,
               caption: txt,
@@ -71,17 +71,17 @@ Número: +52 862 102 9907`
           let catalogoImg = { url: 'https://files.evogb.win/yoMAez.jpg' }
 
           if (update.subject) {
-            let txt = `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+            let txt = `💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑
 
-─── 🍪 NOMBRE CAMBIADO ───
+─── 👑 NOMBRE CAMBIADO ───
 Fecha: ${fecha}
 
-🍫 Por: @${author.split('@')[0]}
-🍨 Nuevo: ${update.subject}
-🍪 Cupid detectó el cambio
+💜 Por: @${author.split('@')[0]}
+👑 Nuevo: ${update.subject}
+💜 Egoísta detectó el cambio
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`
             await conn.sendMessage(update.id, {
               image: catalogoImg,
               caption: txt,
@@ -90,17 +90,17 @@ Número: +52 862 102 9907`
           }
 
           if (update.desc) {
-            let txt = `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+            let txt = `💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑
 
-─── 🍪 DESCRIPCIÓN CAMBIADA ───
+─── 👑 DESCRIPCIÓN CAMBIADA ───
 Fecha: ${fecha}
 
-🍫 Por: @${author.split('@')[0]}
-🍨 Nueva: ${update.desc.slice(0, 300) || 'Vacía'}
-🍪 Descripción actualizada
+💜 Por: @${author.split('@')[0]}
+👑 Nueva: ${update.desc.slice(0, 300) || 'Vacía'}
+💜 Descripción actualizada
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`
             await conn.sendMessage(update.id, {
               image: catalogoImg,
               caption: txt,
@@ -109,17 +109,17 @@ Número: +52 862 102 9907`
           }
 
           if (update.icon || update.picture) {
-            let txt = `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+            let txt = `💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑
 
-─── 🍪 FOTO CAMBIADA ───
+─── 👑 FOTO CAMBIADA ───
 Fecha: ${fecha}
 
-🍫 Por: @${author.split('@')[0]}
-🍨 Foto cambiada
-🍪 Cupid revisando nueva foto
+💜 Por: @${author.split('@')[0]}
+👑 Foto cambiada
+💜 Egoísta revisando nueva foto
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`
             await conn.sendMessage(update.id, {
               image: catalogoImg,
               caption: txt,
@@ -128,17 +128,17 @@ Número: +52 862 102 9907`
           }
 
           if (update.inviteCode) {
-            let txt = `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+            let txt = `💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑
 
-─── 🍪 LINK RESETEADO ───
+─── 👑 LINK RESETEADO ───
 Fecha: ${fecha}
 
-🍫 Por: @${author.split('@')[0]}
-🍨 Nuevo: https://chat.whatsapp.com/${update.inviteCode}
-🍪 Link nuevo generado
+💜 Por: @${author.split('@')[0]}
+👑 Nuevo: https://chat.whatsapp.com/${update.inviteCode}
+💜 Link nuevo generado
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`
             await conn.sendMessage(update.id, {
               image: catalogoImg,
               caption: txt,
