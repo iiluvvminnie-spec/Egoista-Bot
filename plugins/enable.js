@@ -13,69 +13,69 @@ let handler = async (m, { conn, command, args, isOwner, isAdmin, isROwner }) => 
   }
 
   if (!args[0]) {
-    await react('🍫')
-    let error = `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+    await react('💜')
+    let error = `💜 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 👑
 
-─── 🍪 CONFIGURACION ON/OFF ───
+─── 👑 CONFIGURACION ON/OFF ───
 Fecha: ${fecha}
 
-🍫 Falta activar o desactivar
-🍨 Cupid dice: pon on o off pe
+💜 Falta activar o desactivar
+👑 Egoísta dice: pon on o off pe
 
-🍪 Uso:
-💗 .welcome on / off
-🍫 .antilink on / off
-🍨 .nsfw on / off
-🍪 .detect on / off
+👑 Uso:
+💜 .welcome on / off
+💜 .antilink on / off
+👑 .nsfw on / off
+💜 .detect on / off
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`
     return conn.sendMessage(m.chat, { text: error }, { quoted: m })
   }
 
   let fail = false
   switch (type) {
     case 'welcome': case 'bienvenida':
-      if (m.isGroup && !isAdmin) { await react('🍫'); fail = true; break }
+      if (m.isGroup && !isAdmin) { await react('💜'); fail = true; break }
       chat.bienvenida = isEnable
       break
     case 'subbots': case 'serbot':
-      if (!isROwner) { await react('🍫'); fail = true; break }
+      if (!isROwner) { await react('💜'); fail = true; break }
       bot.jadibotmd = isEnable
       break
     case 'antispam':
-      if (!isOwner) { await react('🍫'); fail = true; break }
+      if (!isOwner) { await react('💜'); fail = true; break }
       bot.antiSpam = isEnable
       break
     case 'antilink':
-      if (m.isGroup && !isAdmin) { await react('🍫'); fail = true; break }
+      if (m.isGroup && !isAdmin) { await react('💜'); fail = true; break }
       chat.antiLink = isEnable
       break
     case 'antibot':
-      if (m.isGroup && !isAdmin) { await react('🍫'); fail = true; break }
+      if (m.isGroup && !isAdmin) { await react('💜'); fail = true; break }
       chat.antiBot = isEnable
       break
     case 'modoadmin':
-      if (m.isGroup && !isAdmin) { await react('🍫'); fail = true; break }
+      if (m.isGroup && !isAdmin) { await react('💜'); fail = true; break }
       chat.modoadmin = isEnable
       break
     case 'nsfw': case 'antinopor':
-      if (m.isGroup && !isAdmin) { await react('🍫'); fail = true; break }
+      if (m.isGroup && !isAdmin) { await react('💜'); fail = true; break }
       chat.nsfw = isEnable
       break
     case 'audios':
       chat.audios = isEnable
       break
     case 'autoread': case 'autoleer':
-      if (!isROwner) { await react('🍫'); fail = true; break }
+      if (!isROwner) { await react('💜'); fail = true; break }
       global.opts['autoread'] = isEnable
       break
     case 'antiprivado':
-      if (!isOwner) { await react('🍫'); fail = true; break }
+      if (!isOwner) { await react('💜'); fail = true; break }
       bot.antiPrivate = isEnable
       break
     case 'detect': case 'detector': case 'avisos':
-      if (m.isGroup && !isAdmin) { await react('🍫'); fail = true; break }
+      if (m.isGroup && !isAdmin) { await react('💜'); fail = true; break }
       chat.detect = isEnable
       break
     default:
@@ -83,36 +83,36 @@ Número: +52 862 102 9907`
   }
 
   if (fail) {
-    let lock = `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+    let lock = `💜 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 👑
 
-─── 🍪 ACCESO DENEGADO ${type.toUpperCase()} ───
+─── 👑 ACCESO DENEGADO ${type.toUpperCase()} ───
 Fecha: ${fecha}
 
-🍫 No tienes permisos para esto
-🍨 Cupid: solo admins pueden tocar esto
+💜 No tienes permisos para esto
+👑 Egoísta: solo admins pueden tocar esto
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`
     return conn.sendMessage(m.chat, { text: lock }, { quoted: m })
   }
 
-  await react(isEnable ? '🍫' : '🍪')
+  await react(isEnable ? '💜' : '👑')
 
   let estadoTexto = isEnable ? 'Activado' : 'Desactivado'
-  let estadoEmoji = isEnable ? '🍫' : '🍪'
+  let estadoEmoji = isEnable ? '💜' : '👑'
 
-  let statusTxt = `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+  let statusTxt = `💜 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 👑
 
-─── 🍪 CONFIGURACION ${type.toUpperCase()} ───
+─── 👑 CONFIGURACION ${type.toUpperCase()} ───
 Fecha: ${fecha}
 
-🍪 Función: *${type}*
+👑 Función: *${type}*
 ${estadoEmoji} Estado: *${estadoTexto}*
-💗 Por: @${m.sender.split('@')[0]}
-🍫 Cupid ${isEnable ? 'aprobó 🍫' : 'lo apagó 🍪'}
+👑 Por: @${m.sender.split('@')[0]}
+💜 Egoísta ${isEnable ? 'aprobó 💜' : 'lo apagó 👑'}
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`
 
   await conn.sendMessage(m.chat, {
     text: statusTxt,
