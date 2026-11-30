@@ -6,67 +6,67 @@ const handler = async (m, { conn, command }) => {
   const react = async (text) => {
     try { await conn.sendMessage(m.chat, { react: { text: text, key: m.key } }) } catch {}
   }
-  const foot = `\n\n─── ꒰💗꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ───\n꒰🍪꒱ Número: +52 862 102 9907`
+  const foot = `\n\n─── ꒰👑꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ───\n꒰💜꒱ Número: +51 916 441 521`
 
   if (!m.mentionedJid[0] && !m.quoted) {
-    await react('🍫')
-    let texto = `꒰🍫꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ꒰💗꒱
+    await react('💜')
+    let texto = `꒰💜꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ꒰👑꒱
 
-─── ꒰🍨꒱ ADMINISTRACION PROMOTE ───
+─── ꒰👑꒱ ADMINISTRACION PROMOTE ───
 ꒰꒱ ${fecha}
 
-꒰🍫꒱ Uso:
-꒰🍨꒱ Menciona a un usuario
-꒰🍪꒱ Responde al mensaje del usuario
-꒰💗꒱ Cupid: menciona
+꒰💜꒱ Uso:
+꒰👑꒱ Menciona a un usuario
+꒰💜꒱ Responde al mensaje del usuario
+꒰👑꒱ Egoísta: menciona
 
-꒰🍪꒱ Ejemplos:
-꒰🍫꒱ .promote @user
-꒰🍨꒱ .demote @user
+꒰💜꒱ Ejemplos:
+꒰💜꒱ .promote @user
+꒰👑꒱ .demote @user
 
-꒰🍫꒱ Aviso:
-꒰💗꒱ Solo admins
-꒰🍪꒱ Solo los del sistema` + foot
+꒰💜꒱ Aviso:
+꒰👑꒱ Solo admins
+꒰💜꒱ Solo los del sistema` + foot
     return conn.sendMessage(m.chat, { text: texto }, { quoted: m })
   }
 
   let user = m.mentionedJid[0] ? m.mentionedJid[0] : m.quoted.sender
   let action = command === 'promote' || command === 'promover' || command === 'daradmin' ? 'promote' : 'demote'
 
-  await react(action === 'promote' ? '🍫' : '🍪')
+  await react(action === 'promote' ? '💜' : '👑')
 
   try {
     await conn.groupParticipantsUpdate(m.chat, [user], action)
   } catch {
-    await react('🍫')
-    let error = `꒰🍫꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ꒰💗꒱
+    await react('💜')
+    let error = `꒰💜꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ꒰👑꒱
 
-─── ꒰🍨꒱ ERROR ADMIN ───
+─── ꒰👑꒱ ERROR ADMIN ───
 ꒰꒱ ${fecha}
 
-꒰🍫꒱ No se pudo completar la acción
-꒰🍨꒱ Verifica permisos del bot
-꒰🍪꒱ Cupid dice: el bot no es admin` + foot
+꒰💜꒱ No se pudo completar la acción
+꒰👑꒱ Verifica permisos del bot
+꒰💜꒱ Egoísta dice: el bot no es admin` + foot
     return conn.sendMessage(m.chat, { text: error }, { quoted: m })
   }
 
   let msgAccion = action === 'promote'
-? `꒰🍫꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ꒰💗꒱
+? `꒰💜꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ꒰👑꒱
 
-─── ꒰🍨꒱ PROMOVIDO NUEVO ADMIN ───
+─── ꒰👑꒱ PROMOVIDO NUEVO ADMIN ───
 ꒰꒱ ${fecha}
 
-꒰🍫꒱ Nuevo Admin: @${user.split('@')[0]}
-꒰🍨꒱ Por: @${m.sender.split('@')[0]}
-꒰🍪꒱ Cupid aprobó al nuevo admin` + foot
-    : `꒰🍫꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ꒰💗꒱
+꒰💜꒱ Nuevo Admin: @${user.split('@')[0]}
+꒰👑꒱ Por: @${m.sender.split('@')[0]}
+꒰💜꒱ Egoísta aprobó al nuevo admin` + foot
+    : `꒰💜꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ꒰👑꒱
 
-─── ꒰🍨꒱ DEGRADADO QUITAR ADMIN ───
+─── ꒰👑꒱ DEGRADADO QUITAR ADMIN ───
 ꒰꒱ ${fecha}
 
-꒰🍫꒱ Ya no es Admin: @${user.split('@')[0]}
-꒰🍨꒱ Por: @${m.sender.split('@')[0]}
-꒰🍪꒱ Cupid le quitó el poder` + foot
+꒰💜꒱ Ya no es Admin: @${user.split('@')[0]}
+꒰👑꒱ Por: @${m.sender.split('@')[0]}
+꒰💜꒱ Egoísta le quitó el poder` + foot
 
   await conn.sendMessage(m.chat, { text: msgAccion, mentions: [user, m.sender] }, { quoted: m })
 }
