@@ -6,7 +6,8 @@ let handler = async (m, { conn, participants }) => {
     const fecha = moment.tz('America/Lima').format('DD/MM/YYYY hh:mm:ss a')
     let defaultImg = 'https://files.evogb.win/yoMAez.jpg'
     let defaultBg = 'https://files.evogb.win/7BY3Yv.jpg'
-    let key = 'proyectsV2'
+    let key = 'Egoista-Stellar'
+    const creditos = `💜 API usada: Stellar\n👑 Respaldo: Stellar VIP\n💜 Créditos: Stellar VIP`
 
     const toJid = (jid) => {
         if (!jid) return m.sender
@@ -52,13 +53,13 @@ let handler = async (m, { conn, participants }) => {
 
     // ===== SHIP =====
     if (m.text?.includes('ship')) {
-        if (!m.isGroup) return m.reply(`🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗\n\n─── 🍪 SHIP ───\n\n🍫 Solo en grupos bebé\n\n─── 💗 CONTACTO ───\nNúmero: +52 862 102 9907`)
+        if (!m.isGroup) return m.reply(`💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑\n\n─── 👑 SHIP ───\n\n💜 Solo en grupos bebé\n\n─── 👑 CONTACTO ───\nNúmero: +51 916 441 521`)
         let members = participants.map(u => toJid(u.id))
         let user1, user2
         if (m.mentionedJid.length >= 2) { user1 = toJid(m.mentionedJid[0]); user2 = toJid(m.mentionedJid[1]) }
         else { user1 = members[Math.floor(Math.random() * members.length)]; user2 = members[Math.floor(Math.random() * members.length)]; while(user1 === user2) user2 = members[Math.floor(Math.random() * members.length)] }
 
-        await react('🍫')
+        await react('💜')
         try {
             let avatar1 = await getAvatar(user1); let avatar2 = await getAvatar(user2)
             let apiUrl = `https://api.stellarwa.xyz/generate/ship?avatar1=${encodeURIComponent(avatar1)}&avatar2=${encodeURIComponent(avatar2)}&background=${encodeURIComponent(defaultBg)}&key=${key}`
@@ -66,10 +67,10 @@ let handler = async (m, { conn, participants }) => {
             if(!res.ok) throw new Error("Status: " + res.status)
             let buffer = await res.buffer()
             let porcentaje = Math.floor(Math.random() * 101)
-            await conn.sendMessage(m.chat, { image: buffer, caption: `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗\n\n─── 🍪 SHIP ───\nFecha: ${fecha}\n\n🍫 @${getMention(user1)} + @${getMention(user2)}\n🍨 ${porcentaje}% - ${porcentaje > 70 ? 'Almas gemelas Cupid' : 'Mejor amigos Cupid'}\n🍪 Cupid los shippea\n\n─── 💗 CONTACTO ───\nNúmero: +52 862 102 9907`, mentions: [user1, user2] })
+            await conn.sendMessage(m.chat, { image: buffer, caption: `💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑\n\n─── 👑 SHIP ───\nFecha: ${fecha}\n\n💜 @${getMention(user1)} + @${getMention(user2)}\n👑 ${porcentaje}% - ${porcentaje > 70 ? 'Almas gemelas Egoísta' : 'Mejor amigos Egoísta'}\n💜 Egoísta los shippea\n${creditos}\n\n─── 👑 CONTACTO ───\nNúmero: +51 916 441 521`, mentions: [user1, user2] })
         } catch (e) {
-            await react('🍫')
-            m.reply(`🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗\n\n🍫 Error: La API falló\n\n─── 💗 CONTACTO ───\nNúmero: +52 862 102 9907`)
+            await react('💜')
+            m.reply(`💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑\n\n💜 Error: La API falló\n\n─── 👑 CONTACTO ───\nNúmero: +51 916 441 521`)
         }
     }
 
@@ -80,15 +81,15 @@ let handler = async (m, { conn, participants }) => {
         let createdTimestamp = Math.floor(Date.now() / 1000)
         let apiUrl = `https://api.stellarwa.xyz/generate/security?avatar=${encodeURIComponent(pp)}&background=${encodeURIComponent(defaultBg)}&createdTimestamp=${createdTimestamp}&key=${key}`
 
-        await react('🍫')
+        await react('💜')
         try {
             let res = await stellarFetch(apiUrl)
             if(!res.ok) throw new Error("Status: " + res.status)
             let buffer = await res.buffer()
-            await conn.sendMessage(m.chat, { image: buffer, caption: `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗\n\n─── 🍪 SE BUSCA ───\nFecha: ${fecha}\n\n🍫 @${getMention(who)} - Buscado por robarse el corazón de Cupid\n🍨 Recompensa: Un dulce\n\n─── 💗 CONTACTO ───\nNúmero: +52 862 102 9907`, mentions: [who] })
+            await conn.sendMessage(m.chat, { image: buffer, caption: `💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑\n\n─── 👑 SE BUSCA ───\nFecha: ${fecha}\n\n💜 @${getMention(who)} - Buscado por robarse el corazón de Egoísta\n👑 Recompensa: Un dulce\n${creditos}\n\n─── 👑 CONTACTO ───\nNúmero: +51 916 441 521`, mentions: [who] })
         } catch (e) {
-            await react('🍫')
-            m.reply(`🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗\n\n🍫 Error: ${e.message}\n\n─── 💗 CONTACTO ───\nNúmero: +52 862 102 9907`)
+            await react('💜')
+            m.reply(`💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑\n\n💜 Error: ${e.message}\n\n─── 👑 CONTACTO ───\nNúmero: +51 916 441 521`)
         }
     }
 
@@ -103,15 +104,15 @@ let handler = async (m, { conn, participants }) => {
         let needxp = currxp + Math.floor(Math.random() * 2000) + 1000
         let apiUrl = `https://api.stellarwa.xyz/generate/rank2?username=${encodeURIComponent(name)}&avatar=${encodeURIComponent(pp)}&background=${encodeURIComponent(defaultBg)}&level=${level}&rank=${rank}&currxp=${currxp}&needxp=${needxp}&key=${key}`
 
-        await react('🍫')
+        await react('💜')
         try {
             let res = await stellarFetch(apiUrl)
             if(!res.ok) throw new Error("Status: " + res.status)
             let buffer = await res.buffer()
-            await conn.sendMessage(m.chat, { image: buffer, caption: `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗\n\n─── 🍪 RANK ───\nFecha: ${fecha}\n\n🍫 @${getMention(who)}\n🍨 Nivel: ${level} - Pro en Cupid\n🍪 XP: ${currxp}/${needxp}\n\n─── 💗 CONTACTO ───\nNúmero: +52 862 102 9907`, mentions: [who] })
+            await conn.sendMessage(m.chat, { image: buffer, caption: `💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑\n\n─── 👑 RANK ───\nFecha: ${fecha}\n\n💜 @${getMention(who)}\n👑 Nivel: ${level} - Pro en Egoísta\n💜 XP: ${currxp}/${needxp}\n${creditos}\n\n─── 👑 CONTACTO ───\nNúmero: +51 916 441 521`, mentions: [who] })
         } catch (e) {
-            await react('🍫')
-            m.reply(`🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗\n\n🍫 Error: ${e.message}\n\n─── 💗 CONTACTO ───\nNúmero: +52 862 102 9907`)
+            await react('💜')
+            m.reply(`💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑\n\n💜 Error: ${e.message}\n\n─── 👑 CONTACTO ───\nNúmero: +51 916 441 521`)
         }
     }
 }
