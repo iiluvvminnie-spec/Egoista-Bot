@@ -1,96 +1,107 @@
-import { exec } from 'child_process'
 import fs from 'fs'
+import * as googleTTS from 'google-tts-api'
+import ffmpeg from 'fluent-ffmpeg'
 import path from 'path'
 import { tmpdir } from 'os'
 import moment from 'moment-timezone'
 moment.locale('es')
 
-let handler = async (m, { conn, usedPrefix, command }) => {
+let handler = async (m, { conn, text, usedPrefix, command }) => {
     const fecha = moment.tz('America/Lima').format('DD/MM/YYYY hh:mm:ss a')
-    let q = m.quoted ? m.quoted : m
-    let mime = (q.msg || q).mimetype || ''
+    const ownerNum = '51916441521'
 
-    if (!q.msg?.audioMessage && !q.msg?.pttMessage && !/audio/.test(mime)) {
-        return m.reply(`🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+    if (!text) {
+        let menuUso = `💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑
 
-─── 🍪 EFECTOS DE AUDIO ───
+─── 👑 IA VOZ ───
 Fecha: ${fecha}
 
-🍫 Responde a una nota de voz
-🍨 Ejemplo: .${command}
+💜 Soy tu Egoísta
+👑 Te respondo con voz, coqueta y dulce
+💜 Uso: .${command} <tu pregunta>
 
-🍪 Disponibles:
-💗 bass, blown, deep, earrape
-🍫 fast, fat, nightcore, reverse
-🍨 robot, slow, chipmunk, grave
-🍪 agudo, vibrato
+👑 Ejemplos:
+💜 .${command} ¿qué tal estás?
+👑 .${command} dime algo bonito
+💜 .${command} ¿me extrañaste?
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`)
+💜 API usada: Stellar
+👑 Respaldo: Stellar VIP
+💜 Créditos: Stellar VIP
+
+─── 👑 CONTACTO ───
+Número: +51 916 441 521
+Owner: @${ownerNum}`
+        return conn.sendMessage(m.chat, { text: menuUso, mentions: [ownerNum + '@s.whatsapp.net'] }, { quoted: m })
     }
 
-    let effect = command.toLowerCase()
-    let filter = ''
-    switch(effect) {
-        case 'bass': filter = 'bass=g=20:f=110:w=0.3,dynaudnorm=f=200' ; break
-        case 'blown': filter = 'acrusher=level_in=8:level_out=18:bits=8:mode=log:dc=1' ; break
-        case 'deep': filter = 'atempo=4/4,asetrate=48000*0.8' ; break
-        case 'earrape': filter = 'volume=8,acrusher=bits=8:mode=log' ; break
-        case 'fast': filter = 'atempo=1.5' ; break
-        case 'fat': filter = 'atempo=1.6,asetrate=48000*0.8' ; break
-        case 'nightcore': filter = 'atempo=1.06,asetrate=48000*1.25' ; break
-        case 'reverse': filter = 'areverse' ; break
-        case 'robot': filter = 'afftfilt=real=\'hypot(re,im)*sin(0)\':imag=\'hypot(re,im)*cos(0)\':win_size=512:overlap=0.75' ; break
-        case 'slow': filter = 'atempo=0.7' ; break
-        case 'chipmunk':
-        case 'agudo': filter = 'asetrate=48000*1.5,atempo=1.2' ; break
-        case 'grave': filter = 'asetrate=48000*0.7,atempo=0.9' ; break
-        case 'vibrato': filter = 'vibrato=f=6.5:d=0.8' ; break
-        default: filter = 'bass=g=20:f=110:w=0.3,dynaudnorm=f=200'
-    }
+    await m.react('💜')
 
     try {
-        await conn.sendMessage(m.chat, { react: { text: '🍫', key: m.key } })
-        let audio = await q.download()
-        if (!audio) return m.reply(`🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗\n\n─── 🍪 ERROR ───\n\n🍫 Audio no disponible, reenvíalo\n\n─── 💗 CONTACTO ───\nNúmero: +52 862 102 9907`)
+        let promptVenezolana = `Responde como Egoísta Bot, una chica egoísta, coqueta, dulce, juguetona y cariñosa, con slang suave (mi amor, bebé, corazón, qué rico, ay papá, vale, chama). Que sea coqueta pero sin nada explícito ni vulgar, solo dulce y pícara. Máximo 2 líneas. Pregunta: ${text}`
 
-        let tmp = tmpdir()
-        let name = Date.now()
-        let input = path.join(tmp, `${name}_in.ogg`)
-        let output = path.join(tmp, `${name}_out.mp3`)
-        fs.writeFileSync(input, audio)
+        let aiUrl = `https://api.stellarwa.xyz/ai/gemini?text=${encodeURIComponent(promptVenezolana)}&key=Egoista-Stellar`
+        let aiRes = await fetch(aiUrl)
+        let aiJson = await aiRes.json()
 
-        await new Promise((resolve, reject) => {
-            exec(`ffmpeg -i "${input}" -af "${filter}" -c:a libmp3lame -q:a 2 "${output}" -y`, (err, stdout, stderr) => {
-                if (err) reject(new Error(stderr))
-                else resolve()
-            })
+        let respuesta = aiJson.result || aiJson.data || aiJson.response || "Ay bebé, no te entendí, repíteme eso cerquita"
+
+        if(respuesta.length > 200) respuesta = respuesta.substring(0, 200) + "..."
+
+        let url = googleTTS.getAudioUrl(respuesta, {
+            lang: 'es',
+            slow: false,
+            host: 'https://translate.google.com',
+            timeout: 10000,
         })
 
-        let out = fs.readFileSync(output)
+        let tmpFilePath = path.join(tmpdir(), `egoista-ia-${Date.now()}.opus`)
 
-        let caption = `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗\n\n─── 🍪 EFECTO: ${effect.toUpperCase()} ───\nFecha: ${fecha}\n\n🍫 Efecto aplicado\n🍨 Listo para escuchar\n🍪 Cupid lo aprueba\n\n─── 💗 CONTACTO ───\nNúmero: +52 862 102 9907`
+        await new Promise((resolve, reject) => {
+            ffmpeg(url)
+       .audioCodec('libopus')
+       .toFormat('opus')
+       .outputOptions([
+                    '-avoid_negative_ts make_zero',
+                    '-ac 1',
+                    '-b:a 64k'
+                ])
+       .on('end', () => resolve(true))
+       .on('error', (err) => reject(err))
+       .save(tmpFilePath)
+        })
 
-        await conn.sendMessage(m.chat, { 
-            audio: out, 
-            mimetype: 'audio/mpeg',
-            ptt: false,
-            fileName: `CUPID_${effect}.mp3`,
-            caption: caption
+        let audioBuffer = fs.readFileSync(tmpFilePath)
+
+        await conn.sendMessage(m.chat, {
+            audio: audioBuffer,
+            mimetype: 'audio/ogg; codecs=opus',
+            ptt: true
         }, { quoted: m })
 
-        try { fs.unlinkSync(input) } catch {}
-        try { fs.unlinkSync(output) } catch {}
-        await conn.sendMessage(m.chat, { react: { text: '🍫', key: m.key } })
+        if (fs.existsSync(tmpFilePath)) fs.unlinkSync(tmpFilePath)
+        await m.react('💜')
 
     } catch (e) {
         console.log(e)
-        m.reply(`🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗\n\n─── 🍪 ERROR ───\nFecha: ${fecha}\n\n🍫 ${e.message.slice(0,400)}\n\n─── 💗 CONTACTO ───\nNúmero: +52 862 102 9907`)
+        await m.react('💜')
+        const fecha2 = moment.tz('America/Lima').format('DD/MM/YYYY hh:mm:ss a')
+        await m.reply(`💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑
+
+─── 👑 ERROR ${command.toUpperCase()} ───
+Fecha: ${fecha2}
+
+💜 ${e.message}
+👑 Intenta con un texto más corto
+💜 Menos texto, más directo bebé
+
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`)
     }
 }
 
-handler.help = ['bass', 'blown', 'deep', 'earrape', 'fast', 'fat', 'nightcore', 'reverse', 'robot', 'slow', 'chipmunk', 'grave', 'vibrato']
-handler.tags = ['audio']
-handler.command = ['bass', 'blown', 'deep', 'earrape', 'fast', 'fat', 'nightcore', 'reverse', 'robot', 'slow', 'smooth', 'chipmunk', 'agudo', 'grave', 'vibrato']
-
+handler.help = ['ia <texto>']
+handler.tags = ['ai']
+handler.command = ['ia', 'bot', 'voz']
+handler.register = false
 export default handler
