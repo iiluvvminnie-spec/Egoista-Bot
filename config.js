@@ -7,35 +7,33 @@ import fetch from 'node-fetch'
 import axios from 'axios'
 
 global.owner = [
-  [ '528621029907', 'Cupid Dolls 🍫', true ],
-  [ '5218621029907', 'Cupid Dolls 🍫', true ],
-  [ '51924636698', 'Jota 🐼', true ]
+  [ '51916441521', 'Whoiss_Yallico 👑', true ]
 ]
 
 global.mods = []
 global.prems = []
 
-global.packname = `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗`
-global.author = '🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗'
-global.stickpack = '© 🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗'
-global.stickauth = '💗 𝐁𝐲 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬'
-global.wm = '🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗'
-global.botname = '🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗'
-global.textbot = `🍫 𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐛𝐲 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗`
-global.dev = '• 🍫 𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐛𝐲 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗'
-global.wait = '🍫 *𝐀𝐠𝐮𝐚𝐫𝐝𝐞 𝐮𝐧 𝐦𝐨𝐦𝐞𝐧𝐭𝐨...*\n> 🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗'
-global.listo = '*🍫 𝐀𝐪𝐮𝐢 𝐭𝐢𝐞𝐧𝐞 💗*'
-global.namechannel = '🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗'
+global.packname = `EGOÍSTA BOT 💜`
+global.author = '@whoiss_yallico • +51 916 441 521'
+global.stickpack = '© EGOÍSTA BOT 💜'
+global.stickauth = '💜 By Whoiss_Yallico 👑'
+global.wm = 'EGOÍSTA BOT 💜'
+global.botname = 'EGOÍSTA BOT 💜👑'
+global.textbot = `💜 Powered by EGOÍSTA BOT 👑`
+global.dev = '• 💜 Powered by EGOÍSTA BOT 👑'
+global.wait = '💜 *Espera un momento...*\n> 💜 EGOÍSTA BOT 👑'
+global.listo = '*💜 Aquí tienes 👑*'
+global.namechannel = 'EGOÍSTA BOT 💜'
 global.channel = 'https://whatsapp.com/channel/0029Vaua0ZD3gvWjQaIpSy18'
 
 global.catalogo = fs.readFileSync('./storage/img/catalogo.png')
 
 global.group = 'https://chat.whatsapp.com/CBuLXuVZcg9FEfCSHiY6b0'
 global.canal = 'https://whatsapp.com/channel/0029Vaua0ZD3gvWjQaIpSy18'
-global.insta = 'https://www.insta.com/sebastian_barboza13'
+global.insta = 'https://www.instagram.com/whoiss_yallico'
 
-// IMAGEN GLOBAL FIJA - TU FOTO
-global.botimg = 'https://files.evogb.win/yoMAez.jpg'
+// IMAGEN GLOBAL FIJA - TU LOGO
+global.botimg = 'https://files.evogb.win/pq9scK.jpg'
 
 global.estilo = { 
   key: { 
