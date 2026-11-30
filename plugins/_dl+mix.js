@@ -5,7 +5,7 @@ import { fileTypeFromBuffer } from "file-type"
 import fetch from 'node-fetch'
 import axios from 'axios'
 
-const STELLAR_KEY = 'proyectsV2'
+const STELLAR_KEY = 'Egoista-Stellar'
 
 async function myCloud(content) {
   const ft = await fileTypeFromBuffer(content)
@@ -100,23 +100,23 @@ let handler = async (m, { conn, text }) => {
   }
 
   if (!media && !link) {
-    await conn.sendMessage(m.chat, { react: { text: '🍫', key: m.key } })
-    return conn.sendMessage(m.chat, { text: `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+    await conn.sendMessage(m.chat, { react: { text: '💜', key: m.key } })
+    return conn.sendMessage(m.chat, { text: `💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑
 
-─── 🍪 REMOVEBG ───
+─── 👑 REMOVEBG ───
 
-🍫 Responde a una imagen o manda link
-🍨 Ejemplo: .removebg
-🍪 Ejemplo: .removebg https://link.jpg
+💜 Responde a una imagen o manda link
+👑 Ejemplo: .removebg
+💜 Ejemplo: .removebg https://link.jpg
 
-💗 Proceso: Sube → HD x2 → x4 → Quita fondo
+👑 Proceso: Sube → HD x2 → x4 → Quita fondo
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907` }, { quoted: m })
+─── 👑 CONTACTO ───
+Número: +51 916 441 521` }, { quoted: m })
   }
 
   try {
-    await conn.sendMessage(m.chat, { react: { text: '🍫', key: m.key } })
+    await conn.sendMessage(m.chat, { react: { text: '💜', key: m.key } })
 
     let linkOriginal = link
     if (!linkOriginal) linkOriginal = await myCloud(media)
@@ -130,29 +130,31 @@ Número: +52 862 102 9907` }, { quoted: m })
 
     let linkFinal = await myCloud(finalBuffer).catch(() => null)
 
-    const caption = `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+    const caption = `💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑
 
-─── 🍪 REMOVEBG + HD ───
+─── 👑 REMOVEBG + HD ───
 
-🍫 Tipo: Removebg + HD x4
-🍨 API: Stellar
-🍪 Peso final: ${(finalBuffer.length / 1024).toFixed(0)} KB
+💜 Tipo: Removebg + HD x4
+👑 API usada: Stellar
+💜 Respaldo: Stellar VIP
+👑 Créditos: Stellar VIP
+💜 Peso final: ${(finalBuffer.length / 1024).toFixed(0)} KB
 
-🍫 Original: ${linkOriginal}
-🍨 HD x4: ${linkHD || 'No se pudo subir'}
-🍪 Sin fondo: ${linkFinal || 'No se pudo subir'}
+💜 Original: ${linkOriginal}
+👑 HD x4: ${linkHD || 'No se pudo subir'}
+💜 Sin fondo: ${linkFinal || 'No se pudo subir'}
 
-💗 Fondo eliminado - listo
+👑 Fondo eliminado - listo
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`
 
     await conn.sendMessage(m.chat, { image: finalBuffer, caption }, { quoted: m })
 
   } catch (e) {
     console.error(e)
-    await conn.sendMessage(m.chat, { react: { text: '🍫', key: m.key } })
-    return conn.sendMessage(m.chat, { text: `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗\n\n─── 🍪 ERROR ───\n\n🍫 ${e.message}\n\n─── 💗 CONTACTO ───\nNúmero: +52 862 102 9907` }, { quoted: m })
+    await conn.sendMessage(m.chat, { react: { text: '💜', key: m.key } })
+    return conn.sendMessage(m.chat, { text: `💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑\n\n─── 👑 ERROR ───\n\n💜 ${e.message}\n\n─── 👑 CONTACTO ───\nNúmero: +51 916 441 521` }, { quoted: m })
   }
 }
 
