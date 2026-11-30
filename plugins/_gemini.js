@@ -8,35 +8,39 @@ moment.locale('es')
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
     const fecha = moment.tz('America/Lima').format('DD/MM/YYYY hh:mm:ss a')
-    const ownerNum = '528621029907'
+    const ownerNum = '51916441521'
 
     if (!text) {
-        let menuUso = `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+        let menuUso = `💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑
 
-─── 🍪 IA VOZ ───
+─── 👑 IA VOZ ───
 Fecha: ${fecha}
 
-🍫 Soy tu Cupid venezolana
-🍨 Te respondo con voz, coqueta y dulce
-🍪 Uso: .${command} <tu pregunta>
+💜 Soy tu Egoísta
+👑 Te respondo con voz, coqueta y dulce
+💜 Uso: .${command} <tu pregunta>
 
-💗 Ejemplos:
-🍫 .${command} ¿qué tal estás?
-🍨 .${command} dime algo bonito
-🍪 .${command} ¿me extrañaste?
+👑 Ejemplos:
+💜 .${command} ¿qué tal estás?
+👑 .${command} dime algo bonito
+💜 .${command} ¿me extrañaste?
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907
+💜 API usada: Stellar
+👑 Respaldo: Stellar VIP
+💜 Créditos: Stellar VIP
+
+─── 👑 CONTACTO ───
+Número: +51 916 441 521
 Owner: @${ownerNum}`
         return conn.sendMessage(m.chat, { text: menuUso, mentions: [ownerNum + '@s.whatsapp.net'] }, { quoted: m })
     }
 
-    await m.react('🍫')
+    await m.react('💜')
 
     try {
-        let promptVenezolana = `Responde como una chica venezolana coqueta, dulce, juguetona y cariñosa, con acento y slang venezolano suave (mi amor, bebé, corazón, qué rico, ay papá, vale, chama). Que sea coqueta pero sin nada explícito ni vulgar, solo dulce y pícara. Máximo 2 líneas. Pregunta: ${text}`
+        let promptVenezolana = `Responde como Egoísta Bot, una chica egoísta, coqueta, dulce, juguetona y cariñosa, con slang suave (mi amor, bebé, corazón, qué rico, ay papá, vale, chama). Que sea coqueta pero sin nada explícito ni vulgar, solo dulce y pícara. Máximo 2 líneas. Pregunta: ${text}`
 
-        let aiUrl = `https://api.stellarwa.xyz/ai/gemini?text=${encodeURIComponent(promptVenezolana)}&key=proyectsV2`
+        let aiUrl = `https://api.stellarwa.xyz/ai/gemini?text=${encodeURIComponent(promptVenezolana)}&key=Egoista-Stellar`
         let aiRes = await fetch(aiUrl)
         let aiJson = await aiRes.json()
 
@@ -51,7 +55,7 @@ Owner: @${ownerNum}`
             timeout: 10000,
         })
 
-        let tmpFilePath = path.join(tmpdir(), `cupid-ia-${Date.now()}.opus`)
+        let tmpFilePath = path.join(tmpdir(), `egoista-ia-${Date.now()}.opus`)
 
         await new Promise((resolve, reject) => {
             ffmpeg(url)
@@ -76,23 +80,23 @@ Owner: @${ownerNum}`
         }, { quoted: m })
 
         if (fs.existsSync(tmpFilePath)) fs.unlinkSync(tmpFilePath)
-        await m.react('🍫')
+        await m.react('💜')
 
     } catch (e) {
         console.log(e)
-        await m.react('🍫')
+        await m.react('💜')
         const fecha2 = moment.tz('America/Lima').format('DD/MM/YYYY hh:mm:ss a')
-        await m.reply(`🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+        await m.reply(`💜 𝐄𝐠𝐨𝐢́𝐬𝐭𝐚 𝐁𝐨𝐭 👑
 
-─── 🍪 ERROR ${command.toUpperCase()} ───
+─── 👑 ERROR ${command.toUpperCase()} ───
 Fecha: ${fecha2}
 
-🍫 ${e.message}
-🍨 Intenta con un texto más corto
-🍪 Menos texto, más directo bebé
+💜 ${e.message}
+👑 Intenta con un texto más corto
+💜 Menos texto, más directo bebé
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`)
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`)
     }
 }
 
