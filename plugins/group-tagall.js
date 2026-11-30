@@ -6,18 +6,18 @@ const handler = async (m, { isOwner, isAdmin, conn, participants, args }) => {
   const react = async (text) => {
     try { await conn.sendMessage(m.chat, { react: { text: text, key: m.key } }) } catch {}
   }
-  const head = `꒰🍫꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ꒰💗꒱\n\n꒰꒱ ${fecha}\n`
-  const foot = `\n\n─── ꒰💗꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ───\n꒰🍪꒱ Número: +52 862 102 9907`
+  const head = `꒰💜꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ꒰👑꒱\n\n꒰꒱ ${fecha}\n`
+  const foot = `\n\n─── ꒰👑꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ───\n꒰💜꒱ Número: +51 916 441 521`
 
   try {
     if (!(isAdmin || isOwner)) {
-      await react('🍫')
+      await react('💜')
       return conn.sendMessage(m.chat, {
-        text: head + `\n─── ꒰🍨꒱ ERROR TAGALL ───\n\n꒰🍪꒱ Solo admins pueden invocar\n꒰💗꒱ Cupid solo obedece a admins` + foot
+        text: head + `\n─── ꒰👑꒱ ERROR TAGALL ───\n\n꒰💜꒱ Solo admins pueden invocar\n꒰👑꒱ Egoísta solo obedece a admins` + foot
       }, { quoted: m })
     }
 
-    const customMessage = args.join(' ') || '🍫 LLAMADO GENERAL - CUPID DOLLS'
+    const customMessage = args.join(' ') || '👑 LLAMADO GENERAL - EGOÍSTA BOT'
     const groupMetadata = await conn.groupMetadata(m.chat).catch(() => ({ subject: 'Grupo', participants: [] }))
     const groupName = groupMetadata.subject
 
@@ -62,22 +62,22 @@ const handler = async (m, { isOwner, isAdmin, conn, participants, args }) => {
 
     const orderedFlags = countryFlags.map(c => c.bandera).concat(['🚩'])
 
-    const catalogoImg = { url: 'https://files.evogb.win/Xy803o.jpg' }
+    const catalogoImg = { url: 'https://files.evogb.win/pq9scK.jpg' }
 
-    let messageText = `꒰🍫꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ꒰💗꒱
+    let messageText = `꒰💜꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ꒰👑꒱
 
-─── ꒰🍨꒱ LLAMADO GENERAL ───
+─── ꒰👑꒱ LLAMADO GENERAL ───
 ꒰꒱ ${fecha}
 
-꒰🍫꒱ Cupid los está llamando
-꒰💗꒱ ¡Despierten dolls!
+꒰💜꒱ Egoísta los está llamando
+꒰👑꒱ ¡Despierten!
 
-─── ꒰🍪꒱ INFO ───
+─── ꒰💜꒱ INFO ───
 ꒰꒱ Grupo: *${groupName}*
-꒰🍨꒱ Usuarios: *${participants.length}*
-꒰🍫꒱ Mensaje: *${customMessage}*
+꒰👑꒱ Usuarios: *${participants.length}*
+꒰💜꒱ Mensaje: *${customMessage}*
 
-─── ꒰💗꒱ USUARIOS ───
+─── ꒰👑꒱ USUARIOS ───
 `
 
     for (const flag of orderedFlags) {
@@ -91,12 +91,12 @@ const handler = async (m, { isOwner, isAdmin, conn, participants, args }) => {
     }
 
     messageText += `
-─── ꒰🍨꒱ LLAMADO ───
-꒰🍫꒱ Todos fueron llamados
-꒰🍪꒱ Cupid los llamó
+─── ꒰👑꒱ LLAMADO ───
+꒰💜꒱ Todos fueron llamados
+꒰👑꒱ Egoísta los llamó
 
-─── ꒰💗꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ───
-꒰🍪꒱ Número: +52 862 102 9907`
+─── ꒰👑꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ───
+꒰💜꒱ Número: +51 916 441 521`
 
     await conn.sendMessage(m.chat, {
       image: catalogoImg,
@@ -104,12 +104,12 @@ const handler = async (m, { isOwner, isAdmin, conn, participants, args }) => {
       mentions: participants.map(a => a.jid || a.id)
     }, { quoted: m })
 
-    await react('🍫')
+    await react('💜')
 
   } catch (error) {
     console.error("[ERROR EN TODOS]:", error)
-    await react('🍫')
-    let errorMsg = head + `\n─── ꒰🍨꒱ ERROR TAGALL ───\n\n꒰🍪꒱ Ocurrió un error\n꒰💗꒱ Cupid falló` + foot
+    await react('💜')
+    let errorMsg = head + `\n─── ꒰👑꒱ ERROR TAGALL ───\n\n꒰💜꒱ Ocurrió un error\n꒰👑꒱ Egoísta falló` + foot
     conn.sendMessage(m.chat, { text: errorMsg }, { quoted: m })
   }
 }
