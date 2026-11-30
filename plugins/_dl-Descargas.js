@@ -4,10 +4,8 @@ import yts from 'yt-search'
 import moment from 'moment-timezone'
 moment.locale('es')
 
-const KEY1 = 'NekoWare@Stellar'
-const BASE1 = 'https://api.stellarwa.xyz'
-const KEY2 = 'Putostodos'
-const BASE2 = 'https://api.evogb.org'
+const APIKEY = 'NekoWare@Stellar'
+const BASE = 'https://api.stellarwa.xyz'
 
 const react = async (conn, m, text) => {
   try { await conn.sendMessage(m.chat, { react: { text: text, key: m.key } }) } catch {}
@@ -26,32 +24,21 @@ const formatNum = (n) => {
   return n.toString()
 }
 
-// 🔥 Intenta Stellar, si falla intenta Evogb. paths = lista de intentos
-const fetchDual = async (attempts) => {
-  let lastErr = null
-  for (const a of attempts) {
-    try {
-      const url = `${a.base}${a.path}?${new URLSearchParams({ ...a.params, [a.keyName || 'key']: a.key }).toString()}`
-      const j = await fetch(url, { signal: AbortSignal.timeout(25000) }).then(r => r.json())
-      console.log(`[${a.name}] ${a.path}:`, JSON.stringify(j).slice(0, 400))
-      if (j.status || j.result || j.data) return { j, api: a.name }
-      lastErr = j.message || 'Sin result'
-    } catch (e) { lastErr = e.message; console.log(`[${a.name}] ${a.path} falló:`, e.message) }
-  }
-  throw new Error('Ambas APIs fallaron: ' + lastErr)
+// Solo Stellar
+const getAPI = async (path, params = {}) => {
+  const url = `${BASE}${path}?${new URLSearchParams({ ...params, key: APIKEY }).toString()}`
+  const j = await fetch(url).then(r => r.json())
+  console.log(`[Stellar] ${path}:`, JSON.stringify(j).slice(0, 500))
+  if (!j.status && !j.result && !j.data) throw new Error(j.message || 'Error API Stellar')
+  return j
 }
-// Atajos
-const dlStellarEvogb = (stellarPath, evogbPath, params) => fetchDual([
-  { name: 'Stellar', base: BASE1, key: KEY1, path: stellarPath, params },
-  { name: 'Evogb', base: BASE2, key: KEY2, path: evogbPath, params },
-  { name: 'Evogb-apikey', base: BASE2, key: KEY2, keyName: 'apikey', path: evogbPath, params },
-])
 
 let handler = async (m, { conn, command, text, args, usedPrefix }) => {
   const fecha = moment.tz('America/Lima').format('DD/MM/YYYY hh:mm:ss a')
   const head = `💜 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 👑\n\n─── 👑 ${command.toUpperCase()} ───\nFecha: ${fecha}\n\n`
   const footer = `\n\n─── 👑 CONTACTO ───\nNúmero: +51 916 441 521`
   command = command.toLowerCase()
+  const api = 'Stellar'
 
   if (!text && ['play','spotify','apk','lyrics','letra','igdl','ig','tiktok','tt','ttmp3'].includes(command)) {
     if (command === 'play') return conn.reply(m.chat, head + `💜 Ejemplo:\n👑 .play diles - bad bunny` + footer, m)
@@ -74,20 +61,20 @@ let handler = async (m, { conn, command, text, args, usedPrefix }) => {
         if (!s.videos.length) throw new Error('No se encontró nada')
         info = s.videos[0]; link = info.url
       }
-      let thumb = info?.thumbnail
-      if (!thumb) { let vid = link.match(/(?:v=|youtu\.be\/|shorts\/)([a-zA-Z0-9_-]{11})/)?.[1]; thumb = vid ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` : null }
-      if (thumb) { try { await conn.sendMessage(m.chat, { image: { url: thumb }, caption: head + `💜 Descargando audio...\n👑 Título: ${info?.title || 'Cargando...'}` + footer }, { quoted: m }) } catch {} }
-      const { j, api } = await dlStellarEvogb('/dl/ytmp3v2', '/dl/ytmp3', { url: link })
+      const j = await getAPI('/dl/ytmp3v2', { url: link })
       let data = j.result || j.data || j
       let dl = data?.download || data?.dl || data?.url || data?.audio || data?.media || data?.mp3 || data?.link
       if (Array.isArray(dl)) dl = dl[0]?.url || dl[0]
       if (typeof dl === 'object') dl = dl.url || dl.download
       let title = data?.title || info?.title || 'egoista'
       if (!dl) throw new Error('API no devolvió audio: ' + JSON.stringify(j).slice(0, 500))
+      let thumb = info?.thumbnail || data?.thumbnail
+      if (!thumb) { let vid = link.match(/(?:v=|youtu\.be\/|shorts\/)([a-zA-Z0-9_-]{11})/)?.[1]; thumb = vid ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` : null }
+      if (thumb) { try { await conn.sendMessage(m.chat, { image: { url: thumb }, caption: head + `💜 Descargando audio...\n👑 Título: ${title}\n💜 API usada: ${api}` + footer }, { quoted: m }) } catch {} }
       const buffer = Buffer.from((await axios.get(dl, { responseType: 'arraybuffer' })).data)
       const size = (buffer.length / 1024 / 1024).toFixed(2)
       title = String(title).replace(/[^\w\s-]/gi, '').trim() || 'egoista'
-      let caption = head + `💜 Título: ${title}\n${info ? `👑 Canal: ${info.author.name}\n💜 Duración: ${info.timestamp}\n👑 Vistas: ${info.views.toLocaleString()}\n` : ''}💜 Peso: ${size} MB\n👑 API: ${api}\n💜 Estado: Listo` + footer
+      let caption = head + `💜 Título: ${title}\n${info ? `👑 Canal: ${info.author.name}\n💜 Duración: ${info.timestamp}\n👑 Vistas: ${info.views.toLocaleString()}\n` : ''}💜 Peso: ${size} MB\n👑 API usada: ${api}\n💜 Estado: Listo` + footer
       await conn.sendMessage(m.chat, { audio: buffer, mimetype: 'audio/mpeg', fileName: `${title}.mp3`, caption }, { quoted: m })
       await react(conn, m, '💜'); return
     }
@@ -96,20 +83,14 @@ let handler = async (m, { conn, command, text, args, usedPrefix }) => {
     if (command === 'spotify') {
       let url = text.trim()
       if (!url.includes('spotify.com')) {
-        let found = null
-        try {
-          const { j: sj } = await fetchDual([
-            { name: 'Stellar', base: BASE1, key: KEY1, path: '/search/spotify', params: { query: url } },
-            { name: 'Evogb', base: BASE2, key: KEY2, path: '/search/spotify', params: { query: url } },
-          ])
-          let list = sj.result || sj.data || sj.results || sj
-          if (Array.isArray(list)) list = list[0]
-          found = list?.url || list?.link || list?.external_url || list?.external_urls?.spotify
-        } catch {}
+        const sj = await getAPI('/search/spotify', { query: url })
+        let list = sj.result || sj.data || sj.results || sj
+        if (Array.isArray(list)) list = list[0]
+        let found = list?.url || list?.link || list?.external_url || list?.external_urls?.spotify
         if (!found) throw new Error(`No se encontró "${url}". Usa link directo:\n.spotify https://open.spotify.com/track/xxx`)
         url = found
       }
-      const { j: pre, api } = await dlStellarEvogb('/dl/spotify', '/dl/spotify', { url })
+      const pre = await getAPI('/dl/spotify', { url })
       let data = pre.result || pre.data || pre
       let dl = data?.download || data?.dl || data?.url || data?.audio || data?.media || data?.mp3 || data?.link
       if (Array.isArray(dl)) dl = dl[0]?.url || dl[0]
@@ -120,11 +101,11 @@ let handler = async (m, { conn, command, text, args, usedPrefix }) => {
       let thumb = data?.thumbnail || data?.cover || data?.image || data?.album?.images?.[0]?.url || data?.artwork
       let duration = data?.duration || data?.duration_ms || ''
       if (!dl) throw new Error('API no devolvió audio: ' + JSON.stringify(pre).slice(0, 500))
-      if (thumb) { try { await conn.sendMessage(m.chat, { image: { url: thumb }, caption: head + `💜 Descargando Spotify...\n👑 Título: ${title}\n💜 Artista: ${artist || 'Desconocido'}` + footer }, { quoted: m }) } catch {} }
+      if (thumb) { try { await conn.sendMessage(m.chat, { image: { url: thumb }, caption: head + `💜 Descargando Spotify...\n👑 Título: ${title}\n💜 Artista: ${artist || 'Desconocido'}\n👑 API usada: ${api}` + footer }, { quoted: m }) } catch {} }
       const buffer = Buffer.from((await axios.get(dl, { responseType: 'arraybuffer' })).data)
       const size = (buffer.length / 1024 / 1024).toFixed(2)
       let cleanTitle = String(title).replace(/[^\w\s-]/gi, '').trim() || 'spotify'
-      let caption = head + `💜 Título: ${title}\n${artist ? `👑 Artista: ${artist}\n` : ''}${duration ? `💜 Duración: ${duration}\n` : ''}💜 Peso: ${size} MB\n👑 Fuente: Spotify | API: ${api}\n💜 Estado: Listo` + footer
+      let caption = head + `💜 Título: ${title}\n${artist ? `👑 Artista: ${artist}\n` : ''}${duration ? `💜 Duración: ${duration}\n` : ''}💜 Peso: ${size} MB\n👑 Fuente: Spotify\n💜 API usada: ${api}\n💜 Estado: Listo` + footer
       await conn.sendMessage(m.chat, { audio: buffer, mimetype: 'audio/mpeg', fileName: `${cleanTitle}.mp3`, caption }, { quoted: m })
       await react(conn, m, '💜'); return
     }
@@ -133,7 +114,7 @@ let handler = async (m, { conn, command, text, args, usedPrefix }) => {
     if (['igdl','ig','instagram','igreel'].includes(command)) {
       let url = text.trim()
       if (!url.includes('instagram.com')) throw new Error(`Usa: ${usedPrefix + command} https://www.instagram.com/reel/xxx/`)
-      const { j, api } = await dlStellarEvogb('/dl/instagram', '/dl/instagram', { url })
+      const j = await getAPI('/dl/instagram', { url })
       let data = j.result || j.data || j
       let mediaUrl = data?.download || data?.dl || data?.url || data?.video || data?.media || data?.link
       if (Array.isArray(mediaUrl)) mediaUrl = mediaUrl[0]?.url || mediaUrl[0]?.download || mediaUrl[0]
@@ -143,9 +124,9 @@ let handler = async (m, { conn, command, text, args, usedPrefix }) => {
       let title = data?.title || data?.caption || ''
       let author = data?.author?.username || data?.username || data?.owner || ''
       if (!mediaUrl) throw new Error('API no devolvió media: ' + JSON.stringify(j).slice(0, 500))
-      if (thumb && thumb !== mediaUrl) { try { await conn.sendMessage(m.chat, { image: { url: thumb }, caption: head + `💜 Descargando Instagram...\n👑 Autor: ${author || 'Desconocido'}` + footer }, { quoted: m }) } catch {} }
+      if (thumb && thumb !== mediaUrl) { try { await conn.sendMessage(m.chat, { image: { url: thumb }, caption: head + `💜 Descargando Instagram...\n👑 Autor: ${author || 'Desconocido'}\n💜 API usada: ${api}` + footer }, { quoted: m }) } catch {} }
       let isVideo = mediaUrl.includes('.mp4') || mediaUrl.includes('video')
-      let caption = head + `💜 IGDL\n${author ? `👑 Autor: @${author}\n` : ''}${title ? `💜 Caption: ${String(title).slice(0, 100)}\n` : ''}👑 Link: ${url}\n💜 API: ${api}` + footer
+      let caption = head + `💜 IGDL\n${author ? `👑 Autor: @${author}\n` : ''}${title ? `💜 Caption: ${String(title).slice(0, 100)}\n` : ''}👑 Link: ${url}\n💜 API usada: ${api}` + footer
       await conn.sendFile(m.chat, mediaUrl, isVideo ? 'ig.mp4' : 'ig.jpg', caption, m)
       await react(conn, m, '💜'); return
     }
@@ -154,7 +135,7 @@ let handler = async (m, { conn, command, text, args, usedPrefix }) => {
     if (['tiktok','tt'].includes(command)) {
       let url = (args[0] || text).trim()
       if (!url.match(/(https?:\/\/)?(www\.)?(vm\.|vt\.|www\.)?tiktok\.com\//)) throw new Error('Eso no es TikTok')
-      const { j, api } = await dlStellarEvogb('/dl/tiktok', '/dl/tiktok', { url })
+      const j = await getAPI('/dl/tiktok', { url })
       let data = j.result || j.data || j
       let videoUrl = data?.download || data?.dl || data?.url || data?.video || data?.play || data?.media || data?.no_watermark || data?.wm || data?.hdplay
       if (Array.isArray(videoUrl)) videoUrl = videoUrl[0]?.url || videoUrl[0]
@@ -165,8 +146,8 @@ let handler = async (m, { conn, command, text, args, usedPrefix }) => {
       let likes = data?.digg_count || data?.likes || data?.like || 0
       let comments = data?.comment_count || data?.comments || 0
       if (!videoUrl) throw new Error('API no devolvió video: ' + JSON.stringify(j).slice(0, 500))
-      if (thumb) { try { await conn.sendMessage(m.chat, { image: { url: thumb }, caption: head + `💜 Descargando TikTok...\n👑 Título: ${title}` + footer }, { quoted: m }) } catch {} }
-      let caption = head + `💜 Título: ${title}\n👑 Autor: @${author}\n💜 Likes: ${formatNum(likes)}\n👑 Comentarios: ${formatNum(comments)}\n💜 Link: ${url}\n👑 API: ${api}\n\n👑 Video sin marca de agua` + footer
+      if (thumb) { try { await conn.sendMessage(m.chat, { image: { url: thumb }, caption: head + `💜 Descargando TikTok...\n👑 Título: ${title}\n💜 API usada: ${api}` + footer }, { quoted: m }) } catch {} }
+      let caption = head + `💜 Título: ${title}\n👑 Autor: @${author}\n💜 Likes: ${formatNum(likes)}\n👑 Comentarios: ${formatNum(comments)}\n💜 Link: ${url}\n👑 API usada: ${api}\n\n👑 Video sin marca de agua` + footer
       await conn.sendMessage(m.chat, { video: { url: videoUrl }, mimetype: 'video/mp4', fileName: 'tiktok.mp4', caption }, { quoted: m })
       await react(conn, m, '💜'); return
     }
@@ -175,7 +156,7 @@ let handler = async (m, { conn, command, text, args, usedPrefix }) => {
     if (command === 'ttmp3') {
       let url = (args[0] || text).trim()
       if (!url.match(/(https?:\/\/)?(www\.)?(vm\.|vt\.|www\.)?tiktok\.com\//)) throw new Error('Eso no es TikTok')
-      const { j, api } = await dlStellarEvogb('/dl/tiktokmp3', '/dl/tiktokmp3', { url })
+      const j = await getAPI('/dl/tiktokmp3', { url })
       let data = j.result || j.data || j
       let dl = data?.download || data?.dl || data?.music || data?.audio || data?.url || data?.media || data?.mp3
       if (Array.isArray(dl)) dl = dl[0]?.url || dl[0]
@@ -183,20 +164,17 @@ let handler = async (m, { conn, command, text, args, usedPrefix }) => {
       let title = data?.title || data?.desc || 'TikTok'
       let thumb = data?.thumbnail || data?.cover || data?.image
       if (!dl) throw new Error('API no devolvió audio: ' + JSON.stringify(j).slice(0, 500))
-      if (thumb) { try { await conn.sendMessage(m.chat, { image: { url: thumb }, caption: head + `💜 Descargando TTMP3...\n👑 Título: ${title}` + footer }, { quoted: m }) } catch {} }
+      if (thumb) { try { await conn.sendMessage(m.chat, { image: { url: thumb }, caption: head + `💜 Descargando TTMP3...\n👑 Título: ${title}\n💜 API usada: ${api}` + footer }, { quoted: m }) } catch {} }
       const audioBuffer = await getBuffer(dl)
-      let caption = head + `💜 Título: ${title}\n👑 Fuente: TikTok | API: ${api}\n💜 Estado: Listo` + footer
+      let caption = head + `💜 Título: ${title}\n👑 Fuente: TikTok\n💜 API usada: ${api}\n💜 Estado: Listo` + footer
       await conn.sendMessage(m.chat, { audio: audioBuffer, mimetype: 'audio/mpeg', fileName: `${String(title).replace(/[^\w\s-]/gi,'').trim() || 'TikTok'}.mp3`, caption }, { quoted: m })
       await react(conn, m, '💜'); return
     }
 
-    // ═══════════ APK - solo Stellar por ahora ═══════════
+    // ═══════════ APK ═══════════
     if (['apk','apksearch','apkdl'].includes(command)) {
       const q = text.trim()
-      const { j, api } = await fetchDual([
-        { name: 'Stellar', base: BASE1, key: KEY1, path: '/search/apk', params: { query: q } },
-        { name: 'Evogb', base: BASE2, key: KEY2, path: '/search/apk', params: { query: q } },
-      ])
+      const j = await getAPI('/search/apk', { query: q })
       let list = j.result || j.data || j.results || j
       if (!Array.isArray(list)) list = [list]
       list = list.flat().filter(Boolean)
@@ -211,19 +189,16 @@ let handler = async (m, { conn, command, text, args, usedPrefix }) => {
       let version = v?.version || v?.ver || ''
       let developer = v?.developer || v?.author || ''
       if (!dl) throw new Error('API no devolvió APK: ' + JSON.stringify(j).slice(0, 500))
-      if (icon) { try { await conn.sendMessage(m.chat, { image: { url: icon }, caption: head + `💜 Descargando APK...\n👑 APK: ${title}\n${version ? `💜 Versión: ${version}\n` : ''}${size ? `👑 Tamaño: ${size}` : ''}` + footer }, { quoted: m }) } catch {} }
-      let caption = head + `💜 APK: ${title}\n${developer ? `👑 Desarrollador: ${developer}\n` : ''}${version ? `💜 Versión: ${version}\n` : ''}${size ? `👑 Tamaño: ${size}\n` : ''}💜 API: ${api}\n💜 Descargando...` + footer
+      if (icon) { try { await conn.sendMessage(m.chat, { image: { url: icon }, caption: head + `💜 Descargando APK...\n👑 APK: ${title}\n${version ? `💜 Versión: ${version}\n` : ''}${size ? `👑 Tamaño: ${size}\n` : ''}💜 API usada: ${api}` + footer }, { quoted: m }) } catch {} }
+      let caption = head + `💜 APK: ${title}\n${developer ? `👑 Desarrollador: ${developer}\n` : ''}${version ? `💜 Versión: ${version}\n` : ''}${size ? `👑 Tamaño: ${size}\n` : ''}💜 API usada: ${api}\n💜 Descargando...` + footer
       await conn.sendMessage(m.chat, { document: { url: dl }, mimetype: 'application/vnd.android.package-archive', fileName: `${String(title).replace(/[^a-z0-9]/gi,'_')}.apk`, caption }, { quoted: m })
       await react(conn, m, '💜'); return
     }
 
-    // ═══════════ LYRICS - solo Stellar por ahora ═══════════
+    // ═══════════ LYRICS ═══════════
     if (['lyrics','letra','lirica'].includes(command)) {
       const q = text.trim()
-      const { j, api } = await fetchDual([
-        { name: 'Stellar', base: BASE1, key: KEY1, path: '/tools/lyrics', params: { query: q } },
-        { name: 'Evogb', base: BASE2, key: KEY2, path: '/tools/lyrics', params: { query: q } },
-      ])
+      const j = await getAPI('/tools/lyrics', { query: q })
       let data = j.result || j.data || j
       let lyrics = data?.lyrics || data?.letra || data?.lirica || data?.text || data?.result
       if (Array.isArray(lyrics)) lyrics = lyrics[0]?.lyrics || lyrics.join('\n')
@@ -233,8 +208,8 @@ let handler = async (m, { conn, command, text, args, usedPrefix }) => {
       if (Array.isArray(artist)) artist = artist.map(a => a.name || a).join(', ')
       let thumb = data?.thumbnail || data?.cover || data?.image || data?.artwork
       if (!lyrics) throw new Error(`Sin letra para "${q}": ` + JSON.stringify(j).slice(0, 500))
-      if (thumb) { try { await conn.sendMessage(m.chat, { image: { url: thumb }, caption: head + `💜 Letra de: ${title}\n👑 Artista: ${artist || 'Desconocido'}` + footer }, { quoted: m }) } catch {} }
-      let msg = head + `💜 Título: ${title}\n${artist ? `👑 Artista: ${artist}\n` : ''}💜 API: ${api}\n💜 Letra:\n\n${String(lyrics).slice(0, 3500)}` + footer
+      if (thumb) { try { await conn.sendMessage(m.chat, { image: { url: thumb }, caption: head + `💜 Letra de: ${title}\n👑 Artista: ${artist || 'Desconocido'}\n💜 API usada: ${api}` + footer }, { quoted: m }) } catch {} }
+      let msg = head + `💜 Título: ${title}\n${artist ? `👑 Artista: ${artist}\n` : ''}💜 API usada: ${api}\n💜 Letra:\n\n${String(lyrics).slice(0, 3500)}` + footer
       if (String(lyrics).length > 3500) {
         await conn.reply(m.chat, msg, m)
         await conn.reply(m.chat, String(lyrics).slice(3500, 7000) + footer, m)
