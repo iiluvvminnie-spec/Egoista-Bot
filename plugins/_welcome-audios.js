@@ -11,97 +11,125 @@ let handler = async (m, { conn, command }) => {
   let q = m.quoted || m
   let mime = (q.msg || q).mimetype || ''
 
-  let type = ''
-  if (command.includes('welcome')) type = 'welcome'
-  else if (command.includes('bye')) type = 'bye'
-  else if (command.includes('kick')) type = 'kick'
-  else return m.reply('🍫 Comando no válido')
-
   const react = async (text) => {
     try { await conn.sendMessage(m.chat, { react: { text: text, key: m.key } }) } catch {}
   }
 
-  if (command.startsWith('audio')) {
-    await react('🍫')
+  // ─── .audio0 / .delaudio0 : BORRAR TODOS LOS AUDIOS ───
+  if (command === 'audio0' || command === 'delaudio0') {
+    await react('💜')
+    // Solo borra los audios, no toca customs ni bienvenida
+    delete chat.audiowelcome
+    delete chat.audiobye
+    delete chat.audiokick
 
-    if (!m.quoted) {
-      let uso = `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+    let reset = `💜 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 👑
 
-─── 🍪 AUDIO ${type.toUpperCase()} ───
+─── 👑 AUDIOS ELIMINADOS ───
 Fecha: ${fecha}
 
-🍫 Debes responder a un audio
-🍨 Cupid dice: responde al audio pe
+💜 audiowelcome: *Eliminado*
+👑 audiobye: *Eliminado*
+💜 audiokick: *Eliminado*
 
-🍪 Uso:
-💗 Envía o reenvía un audio
-🍫 Responde al audio con: .${command}
+👑 Ya no se reproducirá ningún audio en welcome / bye / kick
+💜 Customs y bienvenida quedan intactos
 
-🍨 Ejemplo:
-🍪 Manda un audio → responde → .${command}
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`
+    return conn.sendMessage(m.chat, { text: reset }, { quoted: m })
+  }
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`
+  let type = ''
+  if (command.includes('welcome')) type = 'welcome'
+  else if (command.includes('bye')) type = 'bye'
+  else if (command.includes('kick')) type = 'kick'
+  else return m.reply('💜 Comando no válido')
+
+  if (command.startsWith('audio')) {
+    await react('💜')
+
+    if (!m.quoted) {
+      let uso = `💜 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 👑
+
+─── 👑 AUDIO ${type.toUpperCase()} ───
+Fecha: ${fecha}
+
+💜 Debes responder a un audio
+👑 Egoísta dice: responde al audio pe
+
+👑 Uso:
+💜 Envía o reenvía un audio
+💜 Responde al audio con: .${command}
+
+👑 Ejemplo:
+💜 Manda un audio → responde → .${command}
+
+💜 Para borrar todos los audios:
+👑 .audio0 / .delaudio0
+
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`
       return conn.sendMessage(m.chat, { text: uso }, { quoted: m })
     }
 
     if (!mime ||!/audio/.test(mime)) {
-      await react('🍫')
-      return m.reply(`🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗\n\n🍫 Responde a un audio válido pe - Cupid quiere escuchar`, { quoted: m })
+      await react('💜')
+      return m.reply(`💜 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 👑\n\n💜 Responde a un audio válido pe - Egoísta quiere escuchar`, { quoted: m })
     }
 
     let buffer = await q.download()
     chat[`audio${type}`] = buffer.toString('base64')
 
-    let ok = `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+    let ok = `💜 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 👑
 
-─── 🍪 AUDIO GUARDADO ${type.toUpperCase()} ───
+─── 👑 AUDIO GUARDADO ${type.toUpperCase()} ───
 Fecha: ${fecha}
 
-🍫 Audio de *${type}* guardado
-🍨 Se reproducirá cuando alguien ${type === 'welcome'? 'entre' : type === 'bye'? 'salga' : 'sea kickeado'}
-🍪 Cupid aprobó el audio
+💜 Audio de *${type}* guardado
+👑 Se reproducirá cuando alguien ${type === 'welcome'? 'entre' : type === 'bye'? 'salga' : 'sea kickeado'}
+💜 Egoísta aprobó el audio
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`
     return conn.sendMessage(m.chat, { text: ok }, { quoted: m })
   }
 
   if (command.startsWith('delaudio')) {
-    await react('🍫')
+    await react('💜')
     if (!chat[`audio${type}`]) {
-      let vacio = `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+      let vacio = `💜 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 👑
 
-─── 🍪 NO CONFIGURADO ${type.toUpperCase()} ───
+─── 👑 NO CONFIGURADO ${type.toUpperCase()} ───
 Fecha: ${fecha}
 
-🍫 No hay un audio de *${type}* configurado
-🍨 Cupid dice: no hay nada que borrar
+💜 No hay un audio de *${type}* configurado
+👑 Egoísta dice: no hay nada que borrar
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`
       return conn.sendMessage(m.chat, { text: vacio }, { quoted: m })
     }
 
     delete chat[`audio${type}`]
-    let del = `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+    let del = `💜 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 👑
 
-─── 🍪 AUDIO ELIMINADO ${type.toUpperCase()} ───
+─── 👑 AUDIO ELIMINADO ${type.toUpperCase()} ───
 Fecha: ${fecha}
 
-🍫 Audio de *${type}* eliminado
-🍨 Ya no se reproducirá
-🍪 Cupid lo borró
+💜 Audio de *${type}* eliminado
+👑 Ya no se reproducirá
+💜 Egoísta lo borró
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`
     return conn.sendMessage(m.chat, { text: del }, { quoted: m })
   }
 }
 
-handler.help = ['audiowelcome', 'audiobye', 'audiokick', 'delaudiowelcome', 'delaudiobye', 'delaudiokick']
+handler.help = ['audiowelcome', 'audiobye', 'audiokick', 'delaudiowelcome', 'delaudiobye', 'delaudiokick', 'audio0', 'delaudio0']
 handler.tags = ['configuración']
-handler.command = /^(audio(welcome|bye|kick)|delaudio(welcome|bye|kick))$/i
+handler.command = /^(audio(welcome|bye|kick)|delaudio(welcome|bye|kick)|audio0|delaudio0)$/i
 handler.group = true
 handler.admin = true
 export default handler
