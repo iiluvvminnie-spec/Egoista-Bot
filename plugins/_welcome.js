@@ -12,10 +12,10 @@ const handler = async (m, { conn, args, isAdmin, isOwner }) => {
 
   if (/on/i.test(args[0])) {
     chat.bienvenida = true
-    return conn.sendMessage(m.chat, { text: `꒰🍫꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ꒰💗꒱\n\n꒰🍫꒱ Bienvenida activada - Cupid despertó\n꒰꒱ ${fecha}\n\n─── ꒰💗꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ───\n꒰🍪꒱ Número: +52 862 102 9907` }, { quoted: m })
+    return conn.sendMessage(m.chat, { text: `꒰💜꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ꒰👑꒱\n\n꒰💜꒱ Bienvenida activada - Egoísta despertó\n꒰꒱ ${fecha}\n\n─── ꒰👑꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ───\n꒰💜꒱ Número: +51 916 441 521` }, { quoted: m })
   } else if (/off/i.test(args[0])) {
     chat.bienvenida = false
-    return conn.sendMessage(m.chat, { text: `꒰🍫꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ꒰💗꒱\n\n꒰🍫꒱ Bienvenida desactivada - Cupid a dormir\n꒰꒱ ${fecha}\n\n─── ꒰💗꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ───\n꒰🍪꒱ Número: +52 862 102 9907` }, { quoted: m })
+    return conn.sendMessage(m.chat, { text: `꒰💜꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ꒰👑꒱\n\n꒰💜꒱ Bienvenida desactivada - Egoísta a dormir\n꒰꒱ ${fecha}\n\n─── ꒰👑꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ───\n꒰💜꒱ Número: +51 916 441 521` }, { quoted: m })
   }
 }
 
@@ -58,42 +58,42 @@ handler.before = async function (m, { conn, groupMetadata }) {
     case WAMessageStubType.GROUP_PARTICIPANT_ADD:
       audio = chat.audiowelcome
       txt = chat.customWelcome ? chat.customWelcome.replace(/@user/gi, userTag).replace(/@group/gi, groupName).replace(/@desc/gi, groupDesc) :
-`꒰🍫꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ꒰💗꒱
+`꒰💜꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ꒰👑꒱
 
-─── ꒰🍨꒱ BIENVENIDO ───
+─── ꒰👑꒱ BIENVENIDO ───
 
-꒰🍫꒱ ${userTag} apareció en *${groupName}*
-꒰🍨꒱ Miembro N°: *${membersCount}*
-꒰🍪꒱ Cupid dice: bienvenido a Cupid Dolls
+꒰💜꒱ ${userTag} apareció en *${groupName}*
+꒰👑꒱ Miembro N°: *${membersCount}*
+꒰💜꒱ Egoísta dice: bienvenido a Egoísta
 
-─── ꒰💗꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ───
-꒰🍪꒱ Número: +52 862 102 9907`
+─── ꒰👑꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ───
+꒰💜꒱ Número: +51 916 441 521`
       break
     case WAMessageStubType.GROUP_PARTICIPANT_LEAVE:
       audio = chat.audiobye
       txt = chat.customBye ? chat.customBye.replace(/@user/gi, userTag).replace(/@group/gi, groupName) :
-`꒰🍫꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ꒰💗꒱
+`꒰💜꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ꒰👑꒱
 
-─── ꒰🍨꒱ DESPEDIDA ───
+─── ꒰👑꒱ DESPEDIDA ───
 
-꒰🍫꒱ ${userTag} desapareció de *${groupName}*
-꒰🍨꒱ Cupid: "Uno menos en Cupid"
+꒰💜꒱ ${userTag} desapareció de *${groupName}*
+꒰👑꒱ Egoísta: "Uno menos en Egoísta"
 
-─── ꒰💗꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ───
-꒰🍪꒱ Número: +52 862 102 9907`
+─── ꒰👑꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ───
+꒰💜꒱ Número: +51 916 441 521`
       break
     case WAMessageStubType.GROUP_PARTICIPANT_REMOVE:
       audio = chat.audiokick
       txt = chat.customKick ? chat.customKick.replace(/@user/gi, userTag).replace(/@group/gi, groupName) :
-`꒰🍫꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ꒰💗꒱
+`꒰💜꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ꒰👑꒱
 
-─── ꒰🍨꒱ EXPULSADO ───
+─── ꒰👑꒱ EXPULSADO ───
 
-꒰🍫꒱ ${userTag} fue eliminado de *${groupName}*
-꒰🍨꒱ Cupid: "Fuera de Cupid"
+꒰💜꒱ ${userTag} fue eliminado de *${groupName}*
+꒰👑꒱ Egoísta: "Fuera de Egoísta"
 
-─── ꒰💗꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ───
-꒰🍪꒱ Número: +52 862 102 9907`
+─── ꒰👑꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ───
+꒰💜꒱ Número: +51 916 441 521`
       break
   }
 
