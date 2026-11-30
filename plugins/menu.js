@@ -11,30 +11,30 @@ anime: 'ANIME', internet: 'INTERNET', image: 'IMÁGENES'
 }
 
 const ICONOS_CATEGORIA = {
-info: '🍫', descargas: '🍨', buscadores: '🍪', grupo: '💗',
-fun: '🍫', ia: '🍨', tools: '🍪', sticker: '💗',
-config: '🍫', owner: '🍨', main: '🍪', game: '💗',
-rpg: '🍫', anime: '🍨', internet: '🍪', image: '💗'
+info: '💜', descargas: '👑', buscadores: '💜', grupo: '👑',
+fun: '💜', ia: '👑', tools: '💜', sticker: '👑',
+config: '💜', owner: '👑', main: '💜', game: '👑',
+rpg: '💜', anime: '👑', internet: '💜', image: '👑'
 }
 
 const TOP_COMANDOS_FIJO = ['.play', '.sticker', '.ia', '.menu', '.ytmp4']
 
-const FRASES_CUPID = [
-"La dulzura llegó... y Cupid manda",
-"Dulceando el chat, un comando a la vez",
-"La noche es dulce y Cupid está en línea",
-"Cuidado con el chocolate, mancha",
-"Hoy toca endulzar hasta amanecer",
-"Si no hay dulce, hay Cupid",
-"Lo dulce es mi superpoder",
-"Cupid Dolls - Donde lo dulce manda 💗",
-"Más dulce que el chocolate de Cupid"
+const FRASES_EGOISTA = [
+"La corona llegó... y Egoísta manda",
+"Siendo egoísta, un comando a la vez",
+"La noche es mía y Egoísta está en línea",
+"Cuidado con la corona, pesa",
+"Hoy toca ser egoísta hasta amanecer",
+"Si no hay corona, hay Egoísta",
+"Ser egoísta es mi superpoder",
+"EGOÍSTA BOT - Donde la corona manda 👑",
+"Más egoísta que nunca"
 ]
 
 let handler = async (m, { conn }) => {
 try {
 let start = performance.now()
-await conn.sendMessage(m.chat, { react: { text: '🍫', key: m.key } })
+await conn.sendMessage(m.chat, { react: { text: '💜', key: m.key } })
 
 const fecha = moment.tz('America/Lima').format('dddd')
 const fecha2 = moment.tz('America/Lima').format('DD [de] MMMM [de] YYYY')
@@ -61,17 +61,16 @@ for (const plugin of plugins) {
 }
 
 const userName = m.pushName || 'Usuario'
-const IMG_MENU = 'https://files.evogb.win/Xy803o.jpg'
+const IMG_MENU = 'https://files.evogb.win/pq9scK.jpg'
 const ping = Math.round(performance.now() - start)
-const ownerNum = global.owner?.[0]?.[0] || '528621029907'
-const CANAL_LINK = 'https://whatsapp.com/channel/0029Vb921jL0lwgxYQ6Igs2D'
+const ownerNum = global.owner?.[0]?.[0] || '51916441521'
 
 const hourNow = moment.tz('America/Lima').hour()
 let saludo = hourNow < 12? 'Buenos días' : hourNow < 18? 'Buenas tardes' : 'Buenas noches'
-const fraseRandom = FRASES_CUPID[Math.floor(Math.random() * FRASES_CUPID.length)]
+const fraseRandom = FRASES_EGOISTA[Math.floor(Math.random() * FRASES_EGOISTA.length)]
 const estadoBot = dias > 0? `En línea • ${dias}d ${horas}h` : `En línea • ${horas}h ${minutos}m`
 
-const EMOJIS_EXTRA = ['🍫','🍨','🍪','💗']
+const EMOJIS_EXTRA = ['💜','👑']
 let emojiIndex = 0
 
 // TOP dinámico: si hay contador real lo usa, si no usa la lista fija
@@ -80,30 +79,26 @@ let uso = global.cmdUsage || {}
 let ordenados = Object.entries(uso).sort((a,b) => b[1]-a[1]).map(([cmd]) => cmd.startsWith('.') ? cmd : '.'+cmd)
 if (ordenados.length >= 3) TOP_COMANDOS = ordenados.slice(0, 5)
 
-let menuTexto = `꒰🍫꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ꒰💗꒱
+let menuTexto = `꒰💜꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ꒰👑꒱
 
-─── ꒰🍨꒱ VERSIÓN 3.0 CUPID ───
+─── ꒰👑꒱ VERSIÓN 3.0 EGOÍSTA ───
 ꒰꒱ estado: *${estadoBot}* • Ping: ${ping}ms
 
-꒰🍪꒱ ${saludo} @${userName}
+꒰💜꒱ ${saludo} @${userName}
 > *"${fraseRandom}"*
 
-꒰💗꒱ *CANAL OFICIAL*
-${CANAL_LINK}
-> _Únete para recibir novedades_
+─── ꒰💜꒱ TOP COMANDOS ───
+${TOP_COMANDOS.map((c,i) => `꒰💜꒱ ${i+1}. ${c}`).join(' | ')}
 
-─── ꒰🍫꒱ TOP COMANDOS ───
-${TOP_COMANDOS.map((c,i) => `꒰🍫꒱ ${i+1}. ${c}`).join(' | ')}
-
-─── ꒰🍨꒱ INFORMACION ───
+─── ꒰👑꒱ INFORMACION ───
 ꒰꒱ Usuarios: ${totalUsers} | Comandos: ${pluginsCount}
-꒰🍫꒱ Owner: @${ownerNum}
-꒰🍪꒱ RAM: ${ram}mb/${totalram}gb
-꒰💗꒱ Edición: CUPID DOLLS
+꒰💜꒱ Owner: @${ownerNum}
+꒰👑꒱ RAM: ${ram}mb/${totalram}gb
+꒰💜꒱ Edición: EGOÍSTA BOT
 
 ꒰꒱ *${fecha}* ─ ${fecha2} ─ ${hora}
 
-> ꒰🍫꒱ Usa . antes de cada comando
+> ꒰💜꒱ Usa . antes de cada comando
 
 `
 
@@ -122,10 +117,10 @@ for (const tag of tagsOrdenados) {
   for (const c of cmds) {
     menuTexto += ` ${icono} ➛ .${c}\n`
   }
-  menuTexto += ` ꒰🍫꒱ ───\n\n`
+  menuTexto += ` ꒰💜꒱ ───\n\n`
 }
 
-menuTexto += `\n─── ꒰💗꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ───\n꒰🍪꒱ Número: +52 862 102 9907\n꒰🍨꒱ Owner: @${ownerNum}\n꒰🍫꒱ Version: 3.0 CUPID DOLLS\n꒰꒱ ${CANAL_LINK}\n\n> "La dulzura llegó... y Cupid manda" 💗\n> "Cupid Dolls - Donde lo dulce manda"`
+menuTexto += `\n─── ꒰👑꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ───\n꒰💜꒱ Número: +51 916 441 521\n꒰👑꒱ Owner: @${ownerNum}\n꒰💜꒱ Version: 3.0 EGOÍSTA BOT\n\n> "La corona llegó... y Egoísta manda" 👑\n> "EGOÍSTA BOT - Donde la corona manda"`
 
 await conn.sendMessage(m.chat, {
   image: { url: IMG_MENU },
@@ -135,9 +130,9 @@ await conn.sendMessage(m.chat, {
 
 } catch (e) {
 const fecha = moment.tz('America/Lima').format('DD/MM/YYYY hh:mm:ss a')
-const head = `꒰🍫꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ꒰💗꒱\n\n꒰꒱ ${fecha}\n`
-const foot = `\n\n─── ꒰💗꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ───\n꒰🍪꒱ Número: +52 862 102 9907`
-await conn.sendMessage(m.chat, { text: head + `\n─── ꒰🍨꒱ ERROR ───\n\n꒰🍪꒱ *ERROR CUPID*: ${e.message}\n꒰💗꒱ Se derritió el chocolate...` + foot }, { quoted: m })
+const head = `꒰💜꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ꒰👑꒱\n\n꒰꒱ ${fecha}\n`
+const foot = `\n\n─── ꒰👑꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ───\n꒰💜꒱ Número: +51 916 441 521`
+await conn.sendMessage(m.chat, { text: head + `\n─── ꒰👑꒱ ERROR ───\n\n꒰💜꒱ *ERROR EGOÍSTA*: ${e.message}\n꒰👑꒱ Se cayó la corona...` + foot }, { quoted: m })
 }
 }
 
