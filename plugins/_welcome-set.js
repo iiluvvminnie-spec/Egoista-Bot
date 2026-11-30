@@ -12,31 +12,26 @@ let handler = async (m, { conn, args, command }) => {
     try { await conn.sendMessage(m.chat, { react: { text: text, key: m.key } }) } catch {}
   }
 
-  // ─── .set0 / .del0 : RESETEAR TODO ───
+  // ─── .set0 / .del0 : RESETEAR SOLO CUSTOMS ───
   if (command === 'set0' || command === 'del0') {
     await react('💜')
-    // Borra TODA la configuración personalizada de bienvenida / bye / kick
+    // Solo borra los textos personalizados, vuelve a defecto
+    // NO toca bienvenida on/off ni audios
     delete chat.customWelcome
     delete chat.customBye
     delete chat.customKick
-    delete chat.audiowelcome
-    delete chat.audiobye
-    delete chat.audiokick
-    chat.bienvenida = false
 
     let reset = `💜 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 👑
 
-─── 👑 CONFIGURACIÓN RESETEADA ───
+─── 👑 CUSTOM RESETEADO ───
 Fecha: ${fecha}
 
-💜 Todo reseteado a valores por defecto
-👑 Bienvenida: *Desactivada*
-💜 Mensaje welcome: *Por defecto*
-👑 Mensaje bye: *Por defecto*
-💜 Mensaje kick: *Por defecto*
-👑 Audios welcome / bye / kick: *Eliminados*
+💜 customWelcome: *Eliminado → Defecto*
+👑 customBye: *Eliminado → Defecto*
+💜 customKick: *Eliminado → Defecto*
 
-💜 Egoísta borró toda la configuración
+👑 Ahora welcome / bye / kick usarán el mensaje por defecto de Egoísta
+💜 Bienvenida y audios quedan intactos
 
 ─── 👑 CONTACTO ───
 Número: +51 916 441 521`
@@ -74,7 +69,7 @@ Fecha: ${fecha}
 👑 .setbye Se fue @user de @group
 💜 .setkick @user fue kickeado de @group
 
-💜 Para resetear todo:
+💜 Para resetear los custom:
 👑 .set0 / .del0
 
 ─── 👑 CONTACTO ───
