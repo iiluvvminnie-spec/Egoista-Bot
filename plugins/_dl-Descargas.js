@@ -4,8 +4,8 @@ import yts from 'yt-search'
 import moment from 'moment-timezone'
 moment.locale('es')
 
-const APIKEY = 'NekoWare@Stellar'
-const BASE = 'https://api.stellarwa.xyz'
+const APIKEY = 'Putostodos'
+const BASE = 'https://api.evogb.org'
 
 const react = async (conn, m, text) => {
   try { await conn.sendMessage(m.chat, { react: { text: text, key: m.key } }) } catch {}
@@ -24,12 +24,12 @@ const formatNum = (n) => {
   return n.toString()
 }
 
-// Solo Stellar
+// Solo Evogb
 const getAPI = async (path, params = {}) => {
   const url = `${BASE}${path}?${new URLSearchParams({ ...params, key: APIKEY }).toString()}`
   const j = await fetch(url).then(r => r.json())
-  console.log(`[Stellar] ${path}:`, JSON.stringify(j).slice(0, 500))
-  if (!j.status && !j.result && !j.data) throw new Error(j.message || 'Error API Stellar')
+  console.log(`[Evogb] ${path}:`, JSON.stringify(j).slice(0, 500))
+  if (!j.status && !j.result && !j.data) throw new Error(j.message || 'Error API Evogb')
   return j
 }
 
@@ -38,7 +38,7 @@ let handler = async (m, { conn, command, text, args, usedPrefix }) => {
   const head = `💜 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 👑\n\n─── 👑 ${command.toUpperCase()} ───\nFecha: ${fecha}\n\n`
   const footer = `\n\n─── 👑 CONTACTO ───\nNúmero: +51 916 441 521`
   command = command.toLowerCase()
-  const api = 'Stellar'
+  const api = 'Evogb'
 
   if (!text && ['play','spotify','apk','lyrics','letra','igdl','ig','tiktok','tt','ttmp3'].includes(command)) {
     if (command === 'play') return conn.reply(m.chat, head + `💜 Ejemplo:\n👑 .play diles - bad bunny` + footer, m)
@@ -53,7 +53,7 @@ let handler = async (m, { conn, command, text, args, usedPrefix }) => {
   try {
     await react(conn, m, '💜')
 
-    // ═══════════ PLAY ═══════════
+    // ═══════════ PLAY - Evogb usa /dl/ytmp3 ═══════════
     if (command === 'play') {
       let link = text.trim(), info = null
       if (!/^https?:\/\//.test(text)) {
@@ -61,7 +61,7 @@ let handler = async (m, { conn, command, text, args, usedPrefix }) => {
         if (!s.videos.length) throw new Error('No se encontró nada')
         info = s.videos[0]; link = info.url
       }
-      const j = await getAPI('/dl/ytmp3v2', { url: link })
+      const j = await getAPI('/dl/ytmp3', { url: link })
       let data = j.result || j.data || j
       let dl = data?.download || data?.dl || data?.url || data?.audio || data?.media || data?.mp3 || data?.link
       if (Array.isArray(dl)) dl = dl[0]?.url || dl[0]
