@@ -31,24 +31,24 @@ async function stellarUpscale(buffer, scale, key) {
 
 let handler = async (m, { conn, usedPrefix }) => {
   const fecha = moment.tz('America/Lima').format('DD/MM/YYYY hh:mm:ss a')
-  const head = `꒰🍫꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ꒰💗꒱\n\n꒰꒱ ${fecha}\n`
-  const foot = `\n\n─── ꒰💗꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ───\n꒰🍪꒱ Número: +52 862 102 9907`
+  const head = `꒰💜꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ꒰👑꒱\n\n꒰꒱ ${fecha}\n`
+  const foot = `\n\n─── ꒰👑꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ───\n꒰💜꒱ Número: +51 916 441 521`
 
   let q = m.quoted ? m.quoted : m
   let mime = (q.msg || q).mimetype || ''
   if (!/image/.test(mime)) {
-    return conn.reply(m.chat, head + `\n─── ꒰🍨꒱ USO ───\n\n꒰🍨꒱ Responde a una imagen con *${usedPrefix}hd*\n\n꒰🍫꒱ Hará: x2 y luego automático a x4` + foot, m)
+    return conn.reply(m.chat, head + `\n─── ꒰💜꒱ USO ───\n\n꒰👑꒱ Responde a una imagen con *${usedPrefix}hd*\n\n꒰💜꒱ Hará: x2 y luego automático a x4` + foot, m)
   }
 
   let key = 'proyectsV2'
 
   try {
-    await conn.sendMessage(m.chat, { react: { text: '🍫', key: m.key } })
+    await conn.sendMessage(m.chat, { react: { text: '💜', key: m.key } })
     let media = await q.download()
 
     // Si la imagen ya es pesada, solo 1 paso para no dar timeout
     let isHeavy = media.length > 2500000
-    let statusMsg = await conn.sendMessage(m.chat, { text: head + `\n─── ꒰🍨꒱ ${isHeavy ? 'PASO 1/1' : 'PASO 1/2'} ───\n\n꒰🍫꒱ ${isHeavy ? 'Imagen pesada, hago solo 1 paso x2 para no tardar...' : 'Mejorando a x2...'}` + foot }, { quoted: m })
+    let statusMsg = await conn.sendMessage(m.chat, { text: head + `\n─── ꒰💜꒱ ${isHeavy ? 'PASO 1/1' : 'PASO 1/2'} ───\n\n꒰👑꒱ ${isHeavy ? 'Imagen pesada, hago solo 1 paso x2 para no tardar...' : 'Mejorando a x2...'}` + foot }, { quoted: m })
 
     // PASO 1: x2
     let firstHD = await stellarUpscale(media, 2, key)
@@ -57,20 +57,20 @@ let handler = async (m, { conn, usedPrefix }) => {
     if (!isHeavy) {
       // PASO 2: x2 de nuevo = x4 total - edita el mismo mensaje
       try {
-        await conn.sendMessage(m.chat, { text: head + `\n─── ꒰🍨꒱ PASO 2/2 ───\n\n꒰🍫꒱ Mejorando a x4 automático...` + foot, edit: statusMsg.key })
+        await conn.sendMessage(m.chat, { text: head + `\n─── ꒰💜꒱ PASO 2/2 ───\n\n꒰👑꒱ Mejorando a x4 automático...` + foot, edit: statusMsg.key })
       } catch {}
       finalHD = await stellarUpscale(firstHD, 2, key)
     }
 
     await conn.sendFile(m.chat, finalHD, isHeavy ? 'hd-x2.jpg' : 'hd-x4.jpg', 
-head + `\n─── ꒰🍨꒱ COMPLETADO ───\n\n꒰🍫꒱ *${isHeavy ? 'HD x2 completado' : 'HD x4 completado'}* ꒰💗꒱\n\n꒰🍨꒱ ${isHeavy ? '1 paso x2 - imagen pesada' : 'x2 → x4 automático'}\n꒰🍪꒱ Stellar API` + foot, m)
+head + `\n─── ꒰💜꒱ COMPLETADO ───\n\n꒰👑꒱ *${isHeavy ? 'HD x2 completado' : 'HD x4 completado'}* ꒰💜꒱\n\n꒰👑꒱ ${isHeavy ? '1 paso x2 - imagen pesada' : 'x2 → x4 automático'}\n꒰💜꒱ Stellar API` + foot, m)
 
-    await conn.sendMessage(m.chat, { react: { text: '🍫', key: m.key } })
+    await conn.sendMessage(m.chat, { react: { text: '💜', key: m.key } })
 
   } catch (e) {
     console.error(e)
-    await conn.sendMessage(m.chat, { react: { text: '🍫', key: m.key } })
-    conn.reply(m.chat, head + `\n─── ꒰🍨꒱ ERROR ───\n\n꒰🍪꒱ Error: ${e.message}` + foot, m)
+    await conn.sendMessage(m.chat, { react: { text: '💜', key: m.key } })
+    conn.reply(m.chat, head + `\n─── ꒰💜꒱ ERROR ───\n\n꒰👑꒱ Error: ${e.message}` + foot, m)
   }
 }
 
