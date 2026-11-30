@@ -8,44 +8,44 @@ let handler = async (m, { conn }) => {
     }
 
     try {
-        await react('🍫')
+        await react('💜')
         let link = await conn.groupInviteCode(m.chat)
         let groupMetadata = await conn.groupMetadata(m.chat)
 
-        let texto = `꒰🍫꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ꒰💗꒱
+        let texto = `꒰💜꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ꒰👑꒱
 
-─── ꒰🍨꒱ LINK DEL GRUPO ───
+─── ꒰👑꒱ LINK DEL GRUPO ───
 ꒰꒱ ${fecha}
 
-꒰🍫꒱ Invitación del grupo
+꒰💜꒱ Invitación del grupo
 ꒰꒱
-꒰🍨꒱ Grupo: *${groupMetadata.subject}*
-꒰🍪꒱ Cupid te pasa el link
+꒰👑꒱ Grupo: *${groupMetadata.subject}*
+꒰💜꒱ Egoísta te pasa el link
 
-꒰💗꒱ Enlace
+꒰👑꒱ Enlace
 ꒰꒱ https://chat.whatsapp.com/${link}
 
-꒰🍫꒱ Solo admins pueden resetear el link
-꒰🍨꒱ No lo compartas con desconocidos
+꒰💜꒱ Solo admins pueden resetear el link
+꒰👑꒱ No lo compartas con desconocidos
 
-─── ꒰💗꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ───
-꒰🍪꒱ Número: +52 862 102 9907`
+─── ꒰👑꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ───
+꒰💜꒱ Número: +51 916 441 521`
 
         await conn.sendMessage(m.chat, { text: texto }, { quoted: m })
     } catch (e) {
-        await react('🍫')
-        let error = `꒰🍫꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ꒰💗꒱
+        await react('💜')
+        let error = `꒰💜꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ꒰👑꒱
 
-─── ꒰🍨꒱ ERROR LINK ───
+─── ꒰👑꒱ ERROR LINK ───
 ꒰꒱ ${fecha}
 
-꒰🍫꒱ No pude obtener el link
+꒰💜꒱ No pude obtener el link
 ꒰꒱
-꒰🍨꒱ ¿Soy admin del grupo?
-꒰🍪꒱ Cupid dice: hazme admin
+꒰👑꒱ ¿Soy admin del grupo?
+꒰💜꒱ Egoísta dice: hazme admin
 
-─── ꒰💗꒱ 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 ───
-꒰🍪꒱ Número: +52 862 102 9907`
+─── ꒰👑꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ───
+꒰💜꒱ Número: +51 916 441 521`
         conn.sendMessage(m.chat, { text: error }, { quoted: m })
     }
 }
