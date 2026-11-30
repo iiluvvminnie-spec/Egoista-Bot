@@ -13,88 +13,97 @@ let handler = async (m, { conn, text }) => {
     }
 
     if (!text) {
-        await react('🍫')
-        let error = `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+        await react('💜')
+        let error = `💜 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 👑
 
-─── 🍪 ERROR YOUTUBE ───
+─── 👑 ERROR YOUTUBE ───
 Fecha: ${fecha}
 
-🍫 ¿Qué deseas buscar en YouTube?
-🍨 Cupid dice: escribe algo pe
+💜 ¿Qué deseas buscar en YouTube?
+👑 Egoísta dice: escribe algo pe
 
-🍪 Ejemplo:
-💗 .ytsearch Cupid Dolls
+👑 Ejemplo:
+💜 .ytsearch Egoísta
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`
         return conn.sendMessage(m.chat, { text: error }, { quoted: m })
     }
 
-    await react('🍫')
+    await react('💜')
 
     try {
         let { data } = await axios.get(`https://api.stellarwa.xyz/search/yt?query=${encodeURIComponent(text)}&key=${APIKEY}`)
 
         if (!data.status || !data.result || data.result.length === 0) {
-            await react('🍫')
-            let vacio = `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+            await react('💜')
+            let vacio = `💜 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 👑
 
-─── 🍪 SIN RESULTADOS YOUTUBE ───
+─── 👑 SIN RESULTADOS YOUTUBE ───
 Fecha: ${fecha}
 
-🍫 No se encontraron resultados para: *${text}*
-🍨 Cupid no encontró nada
+💜 No se encontraron resultados para: *${text}*
+👑 Egoísta no encontró nada
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`
             return conn.sendMessage(m.chat, { text: vacio }, { quoted: m })
         }
 
         let res = data.result.slice(0, 5).map((v, i) => 
 `── ${i+1} ──
-🍫 *${v.title}*
-🍨 Duración: *${v.duration}*
-🍪 Vistas: *${v.views}*
-💗 Canal: *${v.author}*
-🍫 ${v.url}`).join('\n\n')
+💜 *${v.title}*
+👑 Duración: *${v.duration}*
+💜 Vistas: *${v.views}*
+👑 Canal: *${v.author}*
+💜 ${v.url}`).join('\n\n')
 
-        let caption = `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+        let caption = `💜 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 👑
 
-─── 🍪 TOP 5 RESULTADOS ───
+─── 👑 TOP 5 RESULTADOS ───
 Fecha: ${fecha}
 
-🍫 Búsqueda: ${text}
+💜 Búsqueda: ${text}
 
 ${res}
 
-─── 🍪 INFORMACIÓN ───
-💗 Solicitado por: ${user}
-🍫 Grupo: *${groupName}*
-🍨 Buscado por Cupid
+─── 👑 INFORMACIÓN ───
+👑 Solicitado por: ${user}
+💜 Grupo: *${groupName}*
+👑 Buscado por Egoísta
 
-🍪 Tip:
-💗 .ytmp4 + link
-🍫 .ytmp3 + link
+👑 Tip:
+💜 .ytmp4 + link
+💜 .ytmp3 + link
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`
 
-        await conn.sendMessage(m.chat, { text: caption, mentions: [m.sender] }, { quoted: m })
-        await react('🍫')
+        // Portada del primer resultado
+        let first = data.result[0]
+        let thumb = first.thumbnail || first.thumb || first.image || first.cover || `https://i.ytimg.com/vi/${first.id || first.videoId || ''}/hqdefault.jpg`
+
+        try {
+            await conn.sendMessage(m.chat, { image: { url: thumb }, caption, mentions: [m.sender] }, { quoted: m })
+        } catch {
+            // Si falla la portada, manda solo el texto
+            await conn.sendMessage(m.chat, { text: caption, mentions: [m.sender] }, { quoted: m })
+        }
+        await react('💜')
     } catch (e) { 
         console.error(e)
-        await react('🍫')
-        let error = `🍫 𝐂𝐮𝐩𝐢𝐝 𝐃𝐨𝐥𝐥𝐬 💗
+        await react('💜')
+        let error = `💜 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 👑
 
-─── 🍪 ERROR YOUTUBE ───
+─── 👑 ERROR YOUTUBE ───
 Fecha: ${fecha}
 
-🍫 Error al conectar con StellarWA
-🍨 Intenta más tarde
-🍪 Cupid dice: el api se cayó
+💜 Error al conectar con StellarWA
+👑 Intenta más tarde
+💜 Egoísta dice: el api se cayó
 
-─── 💗 CONTACTO ───
-Número: +52 862 102 9907`
+─── 👑 CONTACTO ───
+Número: +51 916 441 521`
         conn.sendMessage(m.chat, { text: error }, { quoted: m })
     }
 }
